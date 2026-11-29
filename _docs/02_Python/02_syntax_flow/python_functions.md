@@ -87,7 +87,7 @@ def __init__(self, name: str, achievements: set[str] | None = None):
     self.achievements = achievements if achievements is not None else set()
 ```
 
-Same underlying mechanism as **aliasing** (two names, one object) — see [python_module03_concepts.md](../../99_Projects/M2_Python_3_concepts.md) ex5, where a generator mutates the caller's list in place instead of a copy.
+Same underlying mechanism as **aliasing** (two names, one object) — see [python_module03_concepts.md](../../99_Projects/M2/M2_Python_3_concepts.md) ex5, where a generator mutates the caller's list in place instead of a copy.
 
 ### 3. Keyword-only parameters
 

@@ -99,7 +99,7 @@ for item in list(queue):  # ✅ mutate while needing the items : iterate a copy
 
 ### __len__ magic method
 - https://www.geeksforgeeks.org/python/python-__len__-magic-method/
-- Fiche : [Truthiness — what `if obj:` really asks](../02_Python/02_syntax_flow/python_truthiness.md) — `bool()` → `__bool__` sinon `__len__ != 0` sinon `True` ; d'où `if not lst:` sur un conteneur vide, et le piège de la classe sans aucun des deux (toujours truthy).
+- Fiche : [Truthiness — what `if obj:` really asks](../../02_Python/02_syntax_flow/python_truthiness.md) — `bool()` → `__bool__` sinon `__len__ != 0` sinon `True` ; d'où `if not lst:` sur un conteneur vide, et le piège de la classe sans aucun des deux (toujours truthy).
 ### __bool__ magic method
 - https://www.geeksforgeeks.org/python/bool-in-python/
 

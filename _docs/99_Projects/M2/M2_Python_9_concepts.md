@@ -1,6 +1,6 @@
 # Python Module 09 — Concepts Guide (Pydantic: Models, Validation & Nested Structures)
 
-> Subject: *Cosmic Data — Discover Pydantic Models & Validation* (`_subjects/en.python_mod09.subject.pdf`, v3.0). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, "exception handling should protect the data streams from corruption". **Pydantic 2.x, installed with `pip`, inside a virtual environment** — the module 08 workflow is now a prerequisite, not a topic. One directory per exercise (`ex0/`, `ex1/`, `ex2/`), each `Authorized: None` beyond Pydantic, the standard library, and the provided `data_generator.py` / `data_exporter.py` / `generated_data/`. The subject's own warning: *"Avoid deprecated decorators like `@validator` — use `@model_validator` for custom validation instead."*
+> Subject: *Cosmic Data — Discover Pydantic Models & Validation* (`_subjects/M2/en.python_mod09.subject.pdf`, v3.0). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, "exception handling should protect the data streams from corruption". **Pydantic 2.x, installed with `pip`, inside a virtual environment** — the module 08 workflow is now a prerequisite, not a topic. One directory per exercise (`ex0/`, `ex1/`, `ex2/`), each `Authorized: None` beyond Pydantic, the standard library, and the provided `data_generator.py` / `data_exporter.py` / `generated_data/`. The subject's own warning: *"Avoid deprecated decorators like `@validator` — use `@model_validator` for custom validation instead."*
 
 ---
 
@@ -495,13 +495,13 @@ Pydantic is third-party, so neither book teaches it directly — but both explai
 
 | Doc | Why, for this project |
 | --- | --- |
-| [python_classes.md](../02_Python/02_syntax_flow/python_classes.md) | Class body ordering and attribute declaration — a `BaseModel` body is a class body with new meaning. |
-| [python_custom_exceptions.md](../02_Python/04_errors/python_custom_exceptions.md) | What to raise inside a validator, and when your own exception type is warranted on top of `ValidationError`. |
-| [python_try_except_raise.md](../02_Python/04_errors/python_try_except_raise.md) | The shape of the `try` around each deliberate failure demonstration. |
+| [python_classes.md](../../02_Python/02_syntax_flow/python_classes.md) | Class body ordering and attribute declaration — a `BaseModel` body is a class body with new meaning. |
+| [python_custom_exceptions.md](../../02_Python/04_errors/python_custom_exceptions.md) | What to raise inside a validator, and when your own exception type is warranted on top of `ValidationError`. |
+| [python_try_except_raise.md](../../02_Python/04_errors/python_try_except_raise.md) | The shape of the `try` around each deliberate failure demonstration. |
 | [M2_Python_8_concepts.md](M2_Python_8_concepts.md) | venv + `requirements.txt` — the prerequisite this module now assumes silently. |
 | [M2_Python_5_concepts.md](M2_Python_5_concepts.md) | Nominal vs structural typing, ABCs and Protocols — the typing vocabulary Pydantic sits on top of. |
-| [python_data_model.md](../02_Python/03_data_types/python_data_model.md) | How a class is built and what a class body can be made to mean. |
-| [python_naming.md](../02_Python/05_style/python_naming.md) | Field names *are* the public API of a model, and they end up in the JSON Schema. |
+| [python_data_model.md](../../02_Python/03_data_types/python_data_model.md) | How a class is built and what a class body can be made to mean. |
+| [python_naming.md](../../02_Python/05_style/python_naming.md) | Field names *are* the public API of a model, and they end up in the JSON Schema. |
 
 ### 8.4 Official docs (the ones that actually answer questions)
 

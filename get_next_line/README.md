@@ -167,7 +167,7 @@ git reset --hard HEAD~1
 * Manual Pages (`man`): The primary reference for understanding standard libc functions.
 * Book: [C Programming. A Modern Approach. by K. N. King (Georgia State University)](http://knking.com/books/c2/)
 * [GeeksforGeeks](https://www.geeksforgeeks.org): I liked their diagrams for building mental models of memory and data structures.
-* [Obsidian.md](https://obsidian.md/) to take notes while working on this project. You can find them [here](https://github.com/un418/42.common.core/blob/master/_docs/99_Projects/M1_GNL.md).
+* [Obsidian.md](https://obsidian.md/) to take notes while working on this project. You can find them [here](https://github.com/un418/42.common.core/blob/master/_docs/99_Projects/M1/M1_GNL.md).
 
 ### AI Usage
 

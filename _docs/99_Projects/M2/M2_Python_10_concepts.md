@@ -1,6 +1,6 @@
 # Python Module 10 — Concepts Guide (Functional Programming: Lambdas, Higher-Order Functions, Closures, `functools` & Decorators)
 
-> Subject: *FuncMage — Master the Ancient Arts of Functional Programming* (`_subjects/en.python_mod10.subject.pdf`, v3.2). Eval sheet: `42.secret.repo/P10/Intra Projects Python Module 10 Edit.pdf`. Python ≥ 3.10, flake8 clean, **type hints for all function signatures and return types** (docstrings explicitly *not* required). Authorized: `typing`, `itertools`, `collections.abc` for `Callable`, all builtins, standard library as needed; `functools` and `operator` **only where an exercise lists them**. **Forbidden: external libraries, file I/O, `eval`/`exec`, and global variables.** Five exercises, one file each, `ex0/` … `ex4/`.
+> Subject: *FuncMage — Master the Ancient Arts of Functional Programming* (`_subjects/M2/en.python_mod10.subject.pdf`, v3.2). Eval sheet: `42.secret.repo/P10/Intra Projects Python Module 10 Edit.pdf`. Python ≥ 3.10, flake8 clean, **type hints for all function signatures and return types** (docstrings explicitly *not* required). Authorized: `typing`, `itertools`, `collections.abc` for `Callable`, all builtins, standard library as needed; `functools` and `operator` **only where an exercise lists them**. **Forbidden: external libraries, file I/O, `eval`/`exec`, and global variables.** Five exercises, one file each, `ex0/` … `ex4/`.
 
 ---
 
@@ -672,13 +672,13 @@ This is the module the shelf covers best. **Fluent Python chapters 7 and 9 are, 
 
 | Doc | Why, for this project |
 | --- | --- |
-| [python_functions.md](../02_Python/02_syntax_flow/python_functions.md) | **The direct prerequisite.** Parameters, defaults, `*args`/`**kwargs`, return semantics — re-read before ex1. |
-| [python_keywords.md](../02_Python/02_syntax_flow/python_keywords.md) | `lambda`, `nonlocal`, `global` — the three keywords the module is built on and the one it forbids. |
+| [python_functions.md](../../02_Python/02_syntax_flow/python_functions.md) | **The direct prerequisite.** Parameters, defaults, `*args`/`**kwargs`, return semantics — re-read before ex1. |
+| [python_keywords.md](../../02_Python/02_syntax_flow/python_keywords.md) | `lambda`, `nonlocal`, `global` — the three keywords the module is built on and the one it forbids. |
 | [M2_Python_7_concepts.md](M2_Python_7_concepts.md) | §3 (Strategy) and §4 (the pattern map). Ex3's `singledispatch` and ex1's combinators are the same problems solved without classes — the strongest cross-module answer you can give. |
-| [python_comprehensions.md](../02_Python/03_data_types/python_comprehensions.md) | The idiomatic alternative to `map`/`filter`; you need it to explain *why* the subject bans it here. |
-| [python_data_model.md](../02_Python/03_data_types/python_data_model.md) | `__call__`, descriptors, and what "callable" really means — the layer under `staticmethod`. |
-| [python_idioms.md](../02_Python/05_style/python_idioms.md) | Where the functional forms are and aren't idiomatic Python. |
-| [python_naming.md](../02_Python/05_style/python_naming.md) | Naming factories and wrappers — `make_`, `_factory`, and why `wrapper` should never survive `wraps`. |
+| [python_comprehensions.md](../../02_Python/03_data_types/python_comprehensions.md) | The idiomatic alternative to `map`/`filter`; you need it to explain *why* the subject bans it here. |
+| [python_data_model.md](../../02_Python/03_data_types/python_data_model.md) | `__call__`, descriptors, and what "callable" really means — the layer under `staticmethod`. |
+| [python_idioms.md](../../02_Python/05_style/python_idioms.md) | Where the functional forms are and aren't idiomatic Python. |
+| [python_naming.md](../../02_Python/05_style/python_naming.md) | Naming factories and wrappers — `make_`, `_factory`, and why `wrapper` should never survive `wraps`. |
 | [M2_Python_8_concepts.md](M2_Python_8_concepts.md) | The venv the eval sheet's Preliminaries still checks for. |
 
 ### 10.4 Official docs (short, worth the detour)

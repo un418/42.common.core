@@ -23,7 +23,7 @@
 - **Moving** a dependency to another group: **keep** its constraint, moving is not upgrading
 - **Quotes** around `pkg@constraint`: `<` and `>` mean something to the shell
 
-- Spec syntax (`==`, `~=`, `^`): see [Python 8 concepts](../../99_Projects/M2_Python_8_concepts.md)
+- Spec syntax (`==`, `~=`, `^`): see [Python 8 concepts](../../99_Projects/M2/M2_Python_8_concepts.md)
 - `^` is Poetry syntax, not valid in `[project]`
 
 ## Upper bound: why?

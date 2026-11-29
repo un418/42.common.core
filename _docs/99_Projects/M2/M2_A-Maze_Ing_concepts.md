@@ -1,6 +1,6 @@
 # A-Maze-ing — Concepts Guide (Graphs, Randomness, Bitmasks & Packaging)
 
-> Subject: *A-Maze-ing — This is the way* (`_subjects/en.A-Maze-ing.subject.pdf`, v2.2). Python ≥ 3.10, flake8 clean, mypy clean with `--warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs` (and `--strict` recommended), type hints on parameters / returns / variables, PEP 257 docstrings, exceptions handled *gracefully* (a crash during the review = non-functional), context managers for every resource, a `Makefile` with `install / run / debug / clean / lint`. **This subject has no `Authorized` allow-list** — after seven modules of `abc`-and-`typing`-only, the entire standard library is on the table (`random`, `collections`, `enum`, `dataclasses`, `argparse`, `curses`, `pathlib`…). Group project, and the deliverable is not just a program: a reusable `mazegen-*` package, a `LICENSE.md`, and a `README.md` that justifies your choices.
+> Subject: *A-Maze-ing — This is the way* (`_subjects/M2/en.A-Maze-ing.subject.pdf`, v2.2). Python ≥ 3.10, flake8 clean, mypy clean with `--warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs` (and `--strict` recommended), type hints on parameters / returns / variables, PEP 257 docstrings, exceptions handled *gracefully* (a crash during the review = non-functional), context managers for every resource, a `Makefile` with `install / run / debug / clean / lint`. **This subject has no `Authorized` allow-list** — after seven modules of `abc`-and-`typing`-only, the entire standard library is on the table (`random`, `collections`, `enum`, `dataclasses`, `argparse`, `curses`, `pathlib`…). Group project, and the deliverable is not just a program: a reusable `mazegen-*` package, a `LICENSE.md`, and a `README.md` that justifies your choices.
 
 ---
 
@@ -970,12 +970,12 @@ Short items, 3–8 pages each. Two chapters carry this project: **Ch 12 — Data
 | [M2_Python_6_concepts.md](M2_Python_6_concepts.md) | modules vs packages, `__init__.py`, `__all__` — the vocabulary of §12–§13 |
 | [M2_Python_7_concepts.md](M2_Python_7_concepts.md) | Strategy: the clean way to make the algorithm selectable (bonus) |
 | [M2_Python_5_concepts.md](M2_Python_5_concepts.md) | ABC / Protocol, if you formalize an "algorithm" interface |
-| [python_custom_exceptions.md](../02_Python/04_errors/python_custom_exceptions.md) | the `MazeError` hierarchy |
-| [python_try_except_raise.md](../02_Python/04_errors/python_try_except_raise.md) | chaining, `else`/`finally`, what to catch and where |
-| [python_collections.md](../02_Python/03_data_types/python_collections.md) | `deque`, and picking the right container |
-| [python_main_guard.md](../02_Python/02_syntax_flow/python_main_guard.md) | a file that is both importable and runnable |
-| [python_naming.md](../02_Python/05_style/python_naming.md) | naming a public API you are asking other people to reuse |
-| [Git.md](../05_Others/Git.md) | branches and review flow — this is the first project with a teammate |
+| [python_custom_exceptions.md](../../02_Python/04_errors/python_custom_exceptions.md) | the `MazeError` hierarchy |
+| [python_try_except_raise.md](../../02_Python/04_errors/python_try_except_raise.md) | chaining, `else`/`finally`, what to catch and where |
+| [python_collections.md](../../02_Python/03_data_types/python_collections.md) | `deque`, and picking the right container |
+| [python_main_guard.md](../../02_Python/02_syntax_flow/python_main_guard.md) | a file that is both importable and runnable |
+| [python_naming.md](../../02_Python/05_style/python_naming.md) | naming a public API you are asking other people to reuse |
+| [Git.md](../../05_Others/Git.md) | branches and review flow — this is the first project with a teammate |
 
 ### 19.4 Mazes specifically (the best sources)
 

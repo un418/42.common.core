@@ -1,6 +1,6 @@
 # Python Module 08 — Concepts Guide (Virtual Environments, Dependency Management & Configuration)
 
-> Subject: *The Matrix — Welcome to the Real World of Data Engineering* (`_subjects/en.python_mod08.subject.pdf`, v3.2). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, "exception handling should protect the data streams from corruption". Authorized per exercise: ex0 → `sys`, `os`, `site`, `print()`; ex1 → `pandas`, `requests`, `matplotlib`, `numpy`, `sys`, `importlib`; ex2 → `os`, `sys`, `python-dotenv`, file operations. The subject's own last instruction: **"Test your programs in different environments (with/without virtual env, with/without dependencies)."**
+> Subject: *The Matrix — Welcome to the Real World of Data Engineering* (`_subjects/M2/en.python_mod08.subject.pdf`, v3.2). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, "exception handling should protect the data streams from corruption". Authorized per exercise: ex0 → `sys`, `os`, `site`, `print()`; ex1 → `pandas`, `requests`, `matplotlib`, `numpy`, `sys`, `importlib`; ex2 → `os`, `sys`, `python-dotenv`, file operations. The subject's own last instruction: **"Test your programs in different environments (with/without virtual env, with/without dependencies)."**
 
 ---
 
@@ -434,12 +434,12 @@ Ramalho stays away from packaging almost entirely. Nothing in it is required for
 
 | Doc | Why, for this project |
 | --- | --- |
-| [dev_env.md](../02_Python/01_tooling/dev_env.md) | Your own environment notes — the interpreter, flake8, mypy, pipx. The direct prerequisite; update it as this module teaches you things. |
+| [dev_env.md](../../02_Python/01_tooling/dev_env.md) | Your own environment notes — the interpreter, flake8, mypy, pipx. The direct prerequisite; update it as this module teaches you things. |
 | [M2_Python_6_concepts.md](M2_Python_6_concepts.md) | §1–2 on `__init__.py`, packages and imports. Module 06 was *packages inside a project*; module 08 is *packages arriving from outside it*. |
-| [python_custom_exceptions.md](../02_Python/04_errors/python_custom_exceptions.md) | For a dedicated configuration error in ex2 rather than a bare `KeyError`. |
-| [python_try_except_raise.md](../02_Python/04_errors/python_try_except_raise.md) | The guarded-import pattern and how narrow an `except` should be. |
-| [Git.md](../05_Others/Git.md) | `.gitignore`, and why history rewriting is not a remedy for a committed secret. |
-| [shell_101.md](../03_Linux/01_shell/shell_101.md) | `export`, `$PATH`, and why `source` exists — the mechanics under `activate`. |
+| [python_custom_exceptions.md](../../02_Python/04_errors/python_custom_exceptions.md) | For a dedicated configuration error in ex2 rather than a bare `KeyError`. |
+| [python_try_except_raise.md](../../02_Python/04_errors/python_try_except_raise.md) | The guarded-import pattern and how narrow an `except` should be. |
+| [Git.md](../../05_Others/Git.md) | `.gitignore`, and why history rewriting is not a remedy for a committed secret. |
+| [shell_101.md](../../03_Linux/01_shell/shell_101.md) | `export`, `$PATH`, and why `source` exists — the mechanics under `activate`. |
 
 ### 8.4 Official docs (short, worth the detour)
 

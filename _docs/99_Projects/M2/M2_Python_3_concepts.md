@@ -1,6 +1,6 @@
 # Python Module 03 — Concepts Guide (Collections)
 
-> Subject: *Data Quest — Mastering Python Collections* (`_subjects/en.python_mod03.subject.pdf`) Python ≥ 3.10, flake8 + mypy clean, graceful exception handling, **no file I/O**.
+> Subject: *Data Quest — Mastering Python Collections* (`_subjects/M2/en.python_mod03.subject.pdf`) Python ≥ 3.10, flake8 + mypy clean, graceful exception handling, **no file I/O**.
 
 ---
 
@@ -163,7 +163,7 @@ The hint about tuning: with too few total achievements or too many picks per pla
 - Set display order is arbitrary **and changes between runs** for strings: Python randomizes `str` hashing per process (security feature, `PYTHONHASHSEED`). Don't be surprised if your output ordering differs from the subject — that's expected and worth *saying* at defense.
 - Elements must be hashable: a set of tuples works, a set of lists raises `TypeError: unhashable type: 'list'`.
 
-Watch for the classic **mutable default argument** trap on constructors that take a set/list/dict — see [python_idioms.md](../02_Python/05_style/python_idioms.md).
+Watch for the classic **mutable default argument** trap on constructors that take a set/list/dict — see [python_idioms.md](../../02_Python/05_style/python_idioms.md).
 
 ---
 
@@ -304,6 +304,6 @@ Concepts you'll need around them:
 | **COMPREHENSION**  | A single expression that builds a list/dict/set from an iterable, combining a transform (map) and an optional filter.        |
 | **`sys.argv`**     | The list of command-line strings, program name at index 0 — Python's `argv`, with `len()` playing the role of `argc`.        |
 | **ALIASING**       | Two names referencing the same object — mutations through one are visible through the other; passing a list passes a reference, not a copy. |
-| **MUTABLE DEFAULT ARG** | A default value is built once at definition time; a mutable default (`set()`/`[]`/`{}`) is then shared across every call that omits it (see [python_idioms.md](../02_Python/05_style/python_idioms.md)). Fix: default to `None`, build fresh inside the body. |
+| **MUTABLE DEFAULT ARG** | A default value is built once at definition time; a mutable default (`set()`/`[]`/`{}`) is then shared across every call that omits it (see [python_idioms.md](../../02_Python/05_style/python_idioms.md)). Fix: default to `None`, build fresh inside the body. |
 
 ---

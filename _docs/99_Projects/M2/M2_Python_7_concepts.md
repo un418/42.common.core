@@ -1,6 +1,6 @@
 # Python Module 07 — Concepts Guide (Design Patterns: Abstract Factory, Capabilities & Strategy)
 
-> Subject: *DataDeck — Abstract Card Architecture* (`_subjects/en.python_mod07.subject.pdf`, v3.0). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, exceptions handled "gracefully to avoid crashes". Authorized imports: **`abc` and `typing` only** — plus all builtins (except `eval()` / `exec()`) and all standard types/collections. **External libraries forbidden.** An `__init__.py` is **MANDATORY** in every exercise folder, and every test script lives at the **repository root**.
+> Subject: *DataDeck — Abstract Card Architecture* (`_subjects/M2/en.python_mod07.subject.pdf`, v3.0). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, exceptions handled "gracefully to avoid crashes". Authorized imports: **`abc` and `typing` only** — plus all builtins (except `eval()` / `exec()`) and all standard types/collections. **External libraries forbidden.** An `__init__.py` is **MANDATORY** in every exercise folder, and every test script lives at the **repository root**.
 
 ---
 
@@ -304,7 +304,7 @@ Whichever you pick, know what the other two would have cost. And note that mypy 
 
 > *"If the `act` method is called with an invalid combination, a dedicated exception is raised with a clear message."*
 
-"Dedicated" means **your own exception class**, not a bare `ValueError` (see [python_custom_exceptions.md](../02_Python/04_errors/python_custom_exceptions.md)). It must be catchable *specifically* — the tournament catches this and nothing else.
+"Dedicated" means **your own exception class**, not a bare `ValueError` (see [python_custom_exceptions.md](../../02_Python/04_errors/python_custom_exceptions.md)). It must be catchable *specifically* — the tournament catches this and nothing else.
 
 That sits against the general instruction *"your functions should handle exceptions gracefully to avoid crashes."* No contradiction, but say the resolution out loud: **the strategy raises, the tournament catches.** Raising is how a layer reports "you asked for something impossible"; catching is how the layer above turns it into a clean message instead of a traceback. Matching the example:
 
@@ -553,10 +553,10 @@ Short items, 3–8 pages each. **Chapter 7 — Classes and Interfaces** (201–2
 | --- | --- |
 | [M2_Python_5_concepts.md](M2_Python_5_concepts.md) | **The direct prerequisite.** §1 (ABC, `@abstractmethod`, overriding), §5.1–5.3 (abstraction, dispatch, nominal vs structural). Re-read before starting ex0. |
 | [M2_Python_6_concepts.md](M2_Python_6_concepts.md) | §1 (`__init__.py` as the public face), §2 (re-export & aliases), §5 (`F401`, `__all__`). This is what "expose factories only" is built on. |
-| [python_classes.md](../02_Python/02_syntax_flow/python_classes.md) | Class body ordering, and Part B — visibility is only a convention. Directly relevant to the export rule. |
-| [python_custom_exceptions.md](../02_Python/04_errors/python_custom_exceptions.md) | For ex2's "dedicated exception with a clear message": what to inherit from, where the message goes. |
-| [python_data_model.md](../02_Python/03_data_types/python_data_model.md) | §"Checking a property at runtime" — the `isinstance` / Protocol / `hasattr` comparison behind `is_valid`. |
-| [python_naming.md](../02_Python/05_style/python_naming.md) | F3, the `is_` / `has_` trap — the module hands you a method literally named `is_valid`. |
+| [python_classes.md](../../02_Python/02_syntax_flow/python_classes.md) | Class body ordering, and Part B — visibility is only a convention. Directly relevant to the export rule. |
+| [python_custom_exceptions.md](../../02_Python/04_errors/python_custom_exceptions.md) | For ex2's "dedicated exception with a clear message": what to inherit from, where the message goes. |
+| [python_data_model.md](../../02_Python/03_data_types/python_data_model.md) | §"Checking a property at runtime" — the `isinstance` / Protocol / `hasattr` comparison behind `is_valid`. |
+| [python_naming.md](../../02_Python/05_style/python_naming.md) | F3, the `is_` / `has_` trap — the module hands you a method literally named `is_valid`. |
 
 ### 8.4 Official docs (short, worth the detour)
 
@@ -572,7 +572,7 @@ Short items, 3–8 pages each. **Chapter 7 — Classes and Interfaces** (201–2
 
 ### 8.6 Not on the shelf yet
 
-- **Architecture Patterns with Python** — Percival & Gregory. Free at [cosmicpython.com](https://www.cosmicpython.com): dependency inversion and "program to an interface" at application scale. The natural sequel once this project clicks. Already listed in [python_reference_books.md](../02_Python/06_resources/python_reference_books.md).
+- **Architecture Patterns with Python** — Percival & Gregory. Free at [cosmicpython.com](https://www.cosmicpython.com): dependency inversion and "program to an interface" at application scale. The natural sequel once this project clicks. Already listed in [python_reference_books.md](../../02_Python/06_resources/python_reference_books.md).
 - *Head First Design Patterns* (O'Reilly) — very visual, and its running example is Strategy. Java, but the diagrams carry over.
 - *Design Patterns* (GoF, 1994) — the original catalogue. Reference material, not a read-through; useful for quoting an intent verbatim.
 

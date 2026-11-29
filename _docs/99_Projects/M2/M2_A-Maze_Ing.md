@@ -79,7 +79,7 @@
 - Latest version of a package for Python 3.10:
   `pip index versions <package> --python-version 3.10 | head -1`
 - It gives the **newest** one, not the minimum you need
-- Full method: [Python dependency versions](../02_Python/01_tooling/python_dependency_versions.md)
+- Full method: [Python dependency versions](../../02_Python/01_tooling/python_dependency_versions.md)
 
 ## Test the wheel by hand
 

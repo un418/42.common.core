@@ -1,6 +1,6 @@
 # Python Module 06 — Concepts Guide (Modules, Packages & Imports)
 
-> Subject: *The Codex — Mastering Python's Import Mysteries* (`_subjects/en.python_mod06.subject.pdf`, v2.0). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations. Authorized imports: **only the modules and files you create in this project** — no stdlib at all. All builtins allowed except `eval()` / `exec()`. **Modifying `sys.path` is forbidden.**
+> Subject: *The Codex — Mastering Python's Import Mysteries* (`_subjects/M2/en.python_mod06.subject.pdf`, v2.0). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations. Authorized imports: **only the modules and files you create in this project** — no stdlib at all. All builtins allowed except `eval()` / `exec()`. **Modifying `sys.path` is forbidden.**
 
 ---
 

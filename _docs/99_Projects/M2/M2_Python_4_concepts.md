@@ -1,6 +1,6 @@
 # Python Module 04 — Concepts Guide (File I/O & Streams)
 
-> Subject: *Data Archivist — Digital Preservation in the Cyber Archives* (`_subjects/en.python_mod04.subject.pdf`) Python ≥ 3.10, flake8 + mypy clean, graceful exception handling, type hints on every function.
+> Subject: *Data Archivist — Digital Preservation in the Cyber Archives* (`_subjects/M2/en.python_mod04.subject.pdf`) Python ≥ 3.10, flake8 + mypy clean, graceful exception handling, type hints on every function.
 
 ---
 

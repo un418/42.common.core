@@ -1,6 +1,6 @@
 # Python Module 05 — Concepts Guide (Abstraction & Polymorphism)
 
-> Subject: *Code Nexus — Polymorphic Data Streams in the Digital Matrix* (`_subjects/en.python_mod5.subject.pdf`) Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, exception handling that "protects the streams from corruption". Authorized imports: **`abc` and `typing` only** — plus all builtins and all standard types/collections.
+> Subject: *Code Nexus — Polymorphic Data Streams in the Digital Matrix* (`_subjects/M2/en.python_mod5.subject.pdf`) Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, exception handling that "protects the streams from corruption". Authorized imports: **`abc` and `typing` only** — plus all builtins and all standard types/collections.
 
 ---
 
@@ -243,7 +243,7 @@ Two honest caveats to raise before an evaluator does: hand-rolled JSON is **frag
 - **flake8-clean**: 79 columns, blank-line rules around classes/methods.
 - **Exception handling protects the streams**: invalid data raises inside `ingest`, unroutable elements are reported by `DataStream`, and nothing crashes the script. Catch specific exceptions, never bare `except`.
 - **Each exercise builds on the previous file** — ex1 is ex0 + `DataStream`, ex2 is ex1 + protocol and plugins, each as its own self-contained file in `ex0/`, `ex1/`, `ex2/`. Copy forward, don't import across directories.
-- **Every file is runnable**: `python3 data_processor.py` must print the demo scenario, so each exercise needs its own test scenario under a main guard (see [python_main_guard.md](../02_Python/02_syntax_flow/python_main_guard.md)).
+- **Every file is runnable**: `python3 data_processor.py` must print the demo scenario, so each exercise needs its own test scenario under a main guard (see [python_main_guard.md](../../02_Python/02_syntax_flow/python_main_guard.md)).
 - **Output text is yours**, structure is the subject's: keep the sections, statistics lines and error lines recognizable.
 - Defense warning from the subject: you may be asked to **extend the system live** — "add a fourth processor type", "add an XML plugin". If your design is right that is a new class and one `register_processor` call, with **no edit** to `DataStream`. Rehearse it.
 
