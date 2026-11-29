@@ -46,6 +46,8 @@ alias venv='python3 -m venv .venv && source .venv/bin/activate'
 alias act='source .venv/bin/activate'
 ```
 
+All venv commands: [python_venv.md](python_venv.md).
+
 ## Shell completion (flake8 / mypy)
 
 flake8 and mypy ship **no argument completion**: no `completion` subcommand, no `PYTHON_ARGCOMPLETE_OK` marker in their `~/.local/bin` scripts. `argcomplete` only works on tools that opt in, so even a global activation gives nothing for these two. `pip completion --zsh` completes `pip` itself only, never the packages it installs.

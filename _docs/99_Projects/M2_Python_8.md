@@ -3,3 +3,16 @@
 - https://stackoverflow.com/questions/1871549/how-to-determine-if-python-is-running-inside-a-virtualenv
 - https://docs.python.org/3/library/sys.html#sys.base_prefix
 - https://docs.python.org/3/library/sys.html#sys.base_prefix
+  
+- https://docs.python.org/3/library/venv.html
+	- Lot of usefull info for ex0.
+
+### Venv environment variables
+
+Compare environment variables before and after activating the venv (from `ex0/`):
+
+```sh
+diff -u <(env | sort) <(source matrix_env/bin/activate && env | sort)
+```
+
+`<(command)`: the shell gives `diff` a path from which to read the command output, without creating a temporary file.
