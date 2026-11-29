@@ -1,6 +1,6 @@
 Execption
 
-Concept notes for this module: [[python_exception]] (the model and the hierarchy), [[python_try_except_raise]] (the statement, `else`, `finally`, `raise`), [[python_custom_exceptions]] (own error classes), [[python_warnings]] (the non-fatal branch).
+Concept notes for this module: [python_exception](../../02_Python/04_errors/python_exception.md) (the model and the hierarchy), [python_try_except_raise](../../02_Python/04_errors/python_try_except_raise.md) (the statement, `else`, `finally`, `raise`), [python_custom_exceptions](../../02_Python/04_errors/python_custom_exceptions.md) (own error classes), [python_warnings](../../02_Python/04_errors/python_warnings.md) (the non-fatal branch).
 
 - https://www.geeksforgeeks.org/python/python-try-except/
 - https://www.geeksforgeeks.org/python/python-exception-handling/
@@ -51,7 +51,7 @@ _ = "abc" + 5  # type: ignore[operator]
 
 ### Q&A:
 
-_cf._ [[python_exception]], [[python_try_except_raise]] § Multiple Exceptions
+_cf._ [python_exception](../../02_Python/04_errors/python_exception.md), [python_try_except_raise](../../02_Python/04_errors/python_try_except_raise.md) § Multiple Exceptions
 
 Why does Python have different types of errors?
 
@@ -66,7 +66,7 @@ Note that you  can’t use type()
 
 ### Q&A:
 
-_cf._ [[python_custom_exceptions]]
+_cf._ [python_custom_exceptions](../../02_Python/04_errors/python_custom_exceptions.md)
 
 When should you create your own error types instead of using Python’s  built-in ones?
 
@@ -76,7 +76,7 @@ How does inheritance help organize different types of  errors?
 
 ### Q&A:
 
-_cf._ [[python_try_except_raise]] § Finally Keyword (the two sub-sections: `finally` vs code placed after the try/except, and the order when `return` sits in the `except`)
+_cf._ [python_try_except_raise](../../02_Python/04_errors/python_try_except_raise.md) § Finally Keyword (the two sub-sections: `finally` vs code placed after the try/except, and the order when `return` sits in the `except`)
 
 Why is it important to clean up resources even when errors happen?  
 

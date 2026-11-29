@@ -1,4 +1,4 @@
-* setup [[dev_env]]
+* setup [dev_env](../../02_Python/01_tooling/dev_env.md)
 
 ### How to write a function in python ? 
 
