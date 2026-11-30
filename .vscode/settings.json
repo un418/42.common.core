@@ -13,5 +13,19 @@
         "**/_docs": true,
         "**/node_modules": true,
         "**/bower_components": true
-    }
+    },
+    "python.analysis.usePerProjectEnvironments": true,
+    "python-envs.workspaceSearchPaths": ["**/.venv"],
+    "python-envs.pythonProjects": [
+        {
+            "path": ".",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        },
+        {
+            "path": "python_module/P08/ex2",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ]
 }
