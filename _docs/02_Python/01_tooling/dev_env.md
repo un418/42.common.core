@@ -48,6 +48,14 @@ alias act='source .venv/bin/activate'
 
 All venv commands: [python_venv.md](python_venv.md).
 
+## mypy and venv packages
+
+A mypy installed with **pipx** does not see the packages of an activated venv (`import-not-found`). With the venv activated, point it to the venv interpreter:
+
+```zsh
+mypy --python-executable "$(which python)" oracle.py
+```
+
 ## Shell completion (flake8 / mypy)
 
 flake8 and mypy ship **no argument completion**: no `completion` subcommand, no `PYTHON_ARGCOMPLETE_OK` marker in their `~/.local/bin` scripts. `argcomplete` only works on tools that opt in, so even a global activation gives nothing for these two. `pip completion --zsh` completes `pip` itself only, never the packages it installs.

@@ -16,3 +16,7 @@ diff -u <(env | sort) <(source matrix_env/bin/activate && env | sort)
 ```
 
 `<(command)`: the shell gives `diff` a path from which to read the command output, without creating a temporary file.
+
+## ex2
+
+- https://www.geeksforgeeks.org/python/using-python-environment-variables-with-python-dotenv/

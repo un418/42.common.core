@@ -1,6 +1,7 @@
 # Custom exception classes
 
-Where the errors come from and how they are organized : [[python_exception]]. Catching and raising them : [[python_try_except_raise]].
+Where the errors come from and how they are organized : [[python_exception]]. 
+Catching and raising them : [[python_try_except_raise]].
 
 - https://docs.python.org/3/tutorial/errors.html#user-defined-exceptions
 
