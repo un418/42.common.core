@@ -33,7 +33,7 @@ def check_missing_config(mandatory_config: set[str]) -> None:
 
 
 def get_config_in_shell(mandatory_config: set[str]) -> set[str]:
-    return set(os.environ).intersection(set(mandatory_config))
+    return set(os.environ).intersection(set(mandatory_config) | {"LOG_LEVEL"})
 
 
 def check_mode() -> None:
@@ -58,7 +58,7 @@ def config_manager() -> None:
     if prod:
         database = "Connected to cloud production instance"
         api_access = "Authenticated (Prod)"
-        log_level = "INFO"  # enforce log_level in prod
+        log_level = "INFO (enforced)"  # enforce log_level in prod
         network = "Online"
     else:
         database = "Connected to local instance"
