@@ -7,7 +7,7 @@
 - https://docs.python.org/3/library/venv.html
 	- Lot of usefull info for ex0.
 
-### Venv environment variables
+### Venv environment variables (diff)
 
 Compare environment variables before and after activating the venv (from `ex0/`):
 
@@ -16,6 +16,23 @@ diff -u <(env | sort) <(source matrix_env/bin/activate && env | sort)
 ```
 
 `<(command)`: the shell gives `diff` a path from which to read the command output, without creating a temporary file.
+
+## ex1
+
+```bash
+# Get version compatible with 3.10
+pip index versions pandas --python-version 3.10 | head -1
+pip index versions numpy --python-version 3.10 | head -1
+pip index versions matplotlib --python-version 3.10 | head -1
+```
+
+## Check if module imported
+
+- https://docs.python.org/3/library/importlib.html#importing-programmatically
+
+```python
+https://docs.python.org/3/library/importlib.html#importing-programmatically
+```
 
 ## ex2
 
