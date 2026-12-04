@@ -81,9 +81,9 @@ def check_secret(env_path: str) -> None:
 
 def check_overrides(overrides: set[str]) -> None:
     if overrides:
-        print(" [OK] Shell env overrides used")
+        print(" [OK]  Production overrides available")
     else:
-        print(" [WARN] No env overrides used")
+        print(" [WARN]  No Production overrides used")
 
 
 def check_env_file(mandatory_config: set[str], env_path: str) -> None:
