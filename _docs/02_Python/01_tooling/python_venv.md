@@ -2,6 +2,21 @@
 
 A venv is a directory with its own `site-packages`, built on top of an already installed Python. It isolates **installed packages** only: the standard library comes from the base Python, and it is not a sandbox.
 
+## Useful bash cmd
+
+```bash
+python3 -m venv .venv                        # create
+source .venv/bin/activate                    # activate
+echo $VIRTUAL_ENV                            # show venv path (empty = none)
+which python                                 # should point into .venv/bin/
+python -m pip install -r requirements.txt    # install deps
+python -m pip freeze > requirements.txt      # save deps
+python -m site                               # sys.path + user site info
+python -c "import sys; print(sys.prefix != sys.base_prefix)"  # True = in a venv
+deactivate                                   # leave
+rm -rf .venv                                 # delete
+```
+
 ## The 3 package locations
 
 | Where Python runs from             | venv | user | global |
