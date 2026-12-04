@@ -22,10 +22,10 @@ def check_dependencies() -> None:
     print("\nLOADING STATUS: Loading programs...\n")
     print("Checking dependencies:")
     for mod_name, usage in deps.items():
-        # Return none if module not present
+        # Return None if module not present
         spec = importlib.util.find_spec(mod_name)
         if spec is None:
-            print(f"[ERROR] {mod_name} not installed  -  {usage} missing")
+            print(f"[ERROR] {mod_name} not installed - {usage} missing")
             missing_dep = True
         else:
             version = importlib.metadata.version(mod_name)
@@ -37,7 +37,7 @@ def check_dependencies() -> None:
     print()
 
     if missing_dep:
-        print("Error: Some dependancies are missing !\n"
+        print("Error: Some dependencies are missing !\n"
               "Install them with:\n"
               "  - pip install -r requirements.txt\n"
               "  - poetry install",
@@ -49,7 +49,7 @@ def check_dependencies() -> None:
 def generate_data() -> dict[str, "np.typing.NDArray"]:
     print("Analyzing Matrix data...")
     rng = np.random.default_rng()
-    # Number of item to generate
+    # Numbers of item to generate
     size = 1000
     # Generate random categories column
     categories_type = ("Books", "Games", "Sport", "Smartphones", "Laptop")
@@ -67,19 +67,17 @@ def generate_data() -> dict[str, "np.typing.NDArray"]:
         }
 
 
-# forward reference - to protect from NameError is pandas is not installed
+# forward reference - to protect from NameError fs pd or np are not installed
 def manipulate_data(
         columns: dict[str, "np.typing.NDArray"]
         ) -> dict[str, "pd.DataFrame | pd.Series[int]"]:
     print("Processing 1000 data points...")
-    # Consolidate daa
+    # Consolidate data
     dataset = pd.DataFrame(columns)
     # Aggregate by categories
     agg_by_cat = dataset.groupby("categories")["costs"].agg("sum")
     agg_by_cat.sort_values(inplace=True)
     count_by_del_type = dataset.value_counts("deliveries")
-    print(agg_by_cat)
-    print(count_by_del_type)
     return {
         "agg_by_cat": agg_by_cat,
         "count_by_del_type": count_by_del_type
@@ -89,7 +87,7 @@ def manipulate_data(
 def visualize_data(
         enriched_data: dict[str, "pd.DataFrame | pd.Series[int]"]
         ) -> None:
-    print("Generating visualization...")
+    print("Generating visualization...\n")
     fig = plt.figure()
     # bar
     ax1 = plt.subplot(2, 1, 1)
@@ -97,7 +95,6 @@ def visualize_data(
     sales_by_cat = enriched_data["agg_by_cat"]
     sales_index = sales_by_cat.index.to_list()
     ax1.bar(sales_index, sales_by_cat)
-    # ax1.
     ax1.set_xlabel("Categories")
     ax1.set_ylabel("Sales ($)")
     fig.add_axes(ax1)
@@ -123,7 +120,6 @@ def main() -> None:
     columns = generate_data()
     enriched_data = manipulate_data(columns)
     visualize_data(enriched_data)
-    # print(dataset)
 
 
 if __name__ == "__main__":
