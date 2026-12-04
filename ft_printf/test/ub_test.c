@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ub_test.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adaferna <adaferna@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: adaferna <adaferna@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/20 15:58:06 by adaferna          #+#    #+#             */
-/*   Updated: 2026/05/29 19:21:11 by adaferna         ###   ########.fr       */
+/*   Updated: 2026/12/04 22:18:28 by adaferna         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,9 @@
 #define GREEN   "\033[0;32m"
 #define YELLOW  "\033[0;33m"
 #define RESET   "\033[0m"
+
+#define FT_STDOUT		1
+#define FT_STDERR		2
 
 int ft_check(int check, int i, char *err_msg)
 {
