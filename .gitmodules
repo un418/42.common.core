@@ -3,4 +3,4 @@
 	url = https://github.com/un418/push_swap.git
 [submodule "a_maze_ing"]
 	path = a_maze_ing
-	url = git@github.com:un418/a_maze_ing.git
+	url = https://github.com/un418/a_maze_ing.git
