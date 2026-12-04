@@ -1,3 +1,5 @@
+
+
 ## ex0
 
 - https://stackoverflow.com/questions/1871549/how-to-determine-if-python-is-running-inside-a-virtualenv
@@ -17,6 +19,8 @@ diff -u <(env | sort) <(source matrix_env/bin/activate && env | sort)
 
 `<(command)`: the shell gives `diff` a path from which to read the command output, without creating a temporary file.
 
+- https://docs.python.org/3/library/importlib.html#importlib.util.find_spec
+> 	Virtual environments place a `pyvenv.cfg` file in their prefix, which causes [`sys.prefix`](https://docs.python.org/3/library/sys.html#sys.prefix "sys.prefix") and [`sys.exec_prefix`](https://docs.python.org/3/library/sys.html#sys.exec_prefix "sys.exec_prefix") to point to them, instead of the base installation.
 ## ex1
 
 ```bash
@@ -26,13 +30,41 @@ pip index versions numpy --python-version 3.10 | head -1
 pip index versions matplotlib --python-version 3.10 | head -1
 ```
 
-## Check if module imported
+#### Poetry
+
+```bash
+
+poetry install # install dependencies in project venv
+poetry run python3 ./loading.py # run command inside venv
+eval $(poetry env activate) # activate venv
+poetry add numpy@2.2.1 # add deps to petry config
+poetry new poetry-demo #create new project (Folders + pyproject.toml)
+
+```
+
+- https://python-poetry.org/docs/basic-usage/
+- https://python-poetry.org/docs/configuration/#virtualenvsin-project
+	- Allows to create venv in .venv inside project folder
+#### importlib
 
 - https://docs.python.org/3/library/importlib.html#importing-programmatically
+- https://docs.python.org/3/library/importlib.html#importlib.util.find_spec
+- https://docs.python.org/3.10/library/importlib.metadata.html
 
-```python
-https://docs.python.org/3/library/importlib.html#importing-programmatically
-```
+#### numpy
+
+- https://numpy.org/doc/stable/reference/random/generator.html
+- 
+- https://www.geeksforgeeks.org/python/introduction-to-numpy/
+- https://www.geeksforgeeks.org/python/numpy-tutorial/
+
+#### Pandas
+
+- https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html
+- https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.agg.html
+- https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.value_counts.html
+- 
+
 
 ## ex2
 

@@ -13,6 +13,9 @@
 
 # ToDo
 
+> [!IMPORTANT]
+> - [ ] `a_maze_ing.py` menu: `except Exception: print(e)` hides any error (stdout, exit 0) → stderr + exit 42 ([PR #54](https://github.com/un418/a_maze_ing/pull/54))
+
 - [x] Class reorganization
 - [x] DFS generator + animation
 - [x] Logo
@@ -20,11 +23,13 @@
 - [x] Resolution algorithm
 - [ ] Animate Braider
 - [ ] School + teammate machines: `poetry --version` (≥ 2.3), `pipx --version`, `python3 -m pip --version`, `python3 -m venv /tmp/t && echo venv ok`
-- [ ] After the wheel commit ([#41](https://github.com/un418/a_maze_ing/issues/41)): `make build` again → `git status` shows no change
+- [x] After the wheel commit ([#41](https://github.com/un418/a_maze_ing/issues/41)): `make build` again → `git status` shows no change
 - [ ] `make test`: check the solution path against the walls
 - [ ] `make lint` clean before the defense
 - [ ] Replace `except Exception` placeholders
+- [ ] `DeadEndSolver.walk`: raise a controlled error at a dead end instead of returning `""` (`KeyError` traceback), even with the width-8 logo fixed ([#52](https://github.com/un418/a_maze_ing/issues/52))
 - [ ] Docstrings: another full pass (incl. `config_parser` Raises)
+	- [x] Since [PR #54](https://github.com/un418/a_maze_ing/pull/54): `MazeGenerator` + `Logo.gen_coordset` still say "MazeLogoError if < 8", `MazeLogoError` lost its first line
 - [ ] README: package split, `Planning` section, BFS in `Maze solving`
 	- Refs: [Fowler, PresentationDomainDataLayering](https://martinfowler.com/bliki/PresentationDomainDataLayering.html) · [Service Layer](https://herrera-ignacio.github.io/architect-handbook/legacy/design-patterns/domain-logic/service-layer)
 	- `MazeGenerator` = Facade: [Refactoring.guru](https://refactoring.guru/design-patterns/facade/python/example) · [TutorialsPoint](https://tutorialspoint.com/python_design_patterns/python_design_patterns_facade.htm)
