@@ -49,7 +49,7 @@ def check_dependencies() -> None:
 def generate_data() -> dict[str, "np.typing.NDArray"]:
     print("Analyzing Matrix data...")
     rng = np.random.default_rng()
-    # Numbers of item to generate
+    # Number of items to generate
     size = 1000
     # Generate random categories column
     categories_type = ("Books", "Games", "Sport", "Smartphones", "Laptop")
@@ -67,7 +67,7 @@ def generate_data() -> dict[str, "np.typing.NDArray"]:
         }
 
 
-# forward reference - to protect from NameError fs pd or np are not installed
+# forward reference - to protect from NameError if pd or np are not installed
 def manipulate_data(
         columns: dict[str, "np.typing.NDArray"]
         ) -> dict[str, "pd.DataFrame | pd.Series[int]"]:
@@ -109,8 +109,13 @@ def visualize_data(
 
     filename = "matrix_analysis.png"
     fig.tight_layout()
-    fig.savefig(filename)
-    plt.close(fig)
+    try:
+        fig.savefig(filename)
+    except OSError:
+        print(f"Error: cannot write {filename}", file=sys.stderr)
+        sys.exit(1)
+    finally:
+        plt.close(fig)
     print("Analysis complete!")
     print(f"Results saved to: {filename}")
 
