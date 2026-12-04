@@ -64,8 +64,16 @@ poetry new poetry-demo #create new project (Folders + pyproject.toml)
 - https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.agg.html
 - https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.value_counts.html
 - 
-
+#### matplotlib
+- https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.figure.html
+- https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.pie.html
+- https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.bar.html
 
 ## ex2
 
 - https://www.geeksforgeeks.org/python/using-python-environment-variables-with-python-dotenv/
+##### py: get folder of py script runned
+
+```python
+os.path.dirname(__file__)
+```
