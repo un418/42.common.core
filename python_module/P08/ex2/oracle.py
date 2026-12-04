@@ -5,8 +5,8 @@ try:
     import sys
     import dotenv
 except ImportError as e:
-    print(f"ImportError: module {e.name} is missing")
-    print("Install it with: pip install -r requirements.txt")
+    print(f"ImportError: module {e.name} is missing", file=sys.stderr)
+    print("Install it with: pip install -r requirements.txt", file=sys.stderr)
     sys.exit(1)
 
 
@@ -81,9 +81,9 @@ def check_secret(env_path: str) -> None:
 
 def check_overrides(overrides: set[str]) -> None:
     if overrides:
-        print(" [OK]  Production overrides available")
+        print(" [OK] Production overrides available")
     else:
-        print(" [WARN]  No Production overrides used")
+        print(" [WARN] No Production overrides used")
 
 
 def check_env_file(mandatory_config: set[str], env_path: str) -> None:
