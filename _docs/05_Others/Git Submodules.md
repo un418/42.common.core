@@ -36,6 +36,37 @@ git submodule update --init --recursive
 
 ---
 
+## Remove the files / the submodule
+
+```bash
+# Your machine only
+git submodule deinit <folder>          # empty the folder
+git submodule update --init <folder>   # bring the files back
+
+# Everyone: remove the submodule from the monorepo
+git submodule deinit <folder>
+git rm <folder>
+git commit -m "<project> - remove submodule"
+```
+
+> [!WARNING]
+> Push everything from the submodule first. If `deinit` refuses because of local changes, check them before using `--force`.
+
+A copy of the clone stays in `.git/modules/<folder>`. The sub-repo on the remote is not touched.
+
+---
+
+## Change the URL
+
+```bash
+git config -f .gitmodules submodule.<folder>.url <new-URL>
+git submodule sync <folder>   # copy it to the local config
+git add .gitmodules
+```
+
+HTTPS lets anyone clone a public repo without an SSH key.
+
+---
 ## How it works
 
 The parent repo only stores a **SHA** + the URL of the sub-repo.  
