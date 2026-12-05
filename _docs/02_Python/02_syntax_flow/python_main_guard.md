@@ -92,4 +92,4 @@ if __name__ == "__main__":
 
 > `__name__` is `"__main__"` only when the file is the program being executed. The guard separates reusable definitions from script code, so importing the file gives me the classes without running my tests.
 
-See also: [python_module01_concepts.md](../../99_Projects/M2/M2_Python_1_concepts.md) §2 (ex0) for the shebang and the exact questions asked at defense.
+See also: [python_module01_concepts.md](../../99_Projects/M2/Python_1_concepts.md) §2 (ex0) for the shebang and the exact questions asked at defense.

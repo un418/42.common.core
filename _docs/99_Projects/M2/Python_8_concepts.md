@@ -435,7 +435,7 @@ Ramalho stays away from packaging almost entirely. Nothing in it is required for
 | Doc | Why, for this project |
 | --- | --- |
 | [dev_env.md](../../02_Python/01_tooling/dev_env.md) | Your own environment notes — the interpreter, flake8, mypy, pipx. The direct prerequisite; update it as this module teaches you things. |
-| [M2_Python_6_concepts.md](M2_Python_6_concepts.md) | §1–2 on `__init__.py`, packages and imports. Module 06 was *packages inside a project*; module 08 is *packages arriving from outside it*. |
+| [Python_6_concepts.md](Python_6_concepts.md) | §1–2 on `__init__.py`, packages and imports. Module 06 was *packages inside a project*; module 08 is *packages arriving from outside it*. |
 | [python_custom_exceptions.md](../../02_Python/04_errors/python_custom_exceptions.md) | For a dedicated configuration error in ex2 rather than a bare `KeyError`. |
 | [python_try_except_raise.md](../../02_Python/04_errors/python_try_except_raise.md) | The guarded-import pattern and how narrow an `except` should be. |
 | [Git.md](../../05_Others/Git.md) | `.gitignore`, and why history rewriting is not a remedy for a committed secret. |

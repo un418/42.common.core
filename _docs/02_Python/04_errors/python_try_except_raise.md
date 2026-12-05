@@ -204,7 +204,7 @@ The `ValueError` is gone; no traceback, no trace of it anywhere. Same story with
 - [[python_warnings]] — the non-fatal branch: emitted instead of raised, execution continues.
 - [[python_idioms]] — EAFP vs LBYL, and when LBYL still wins.
 - [[python_keywords]] — `try` / `except` / `finally` / `raise` / `assert` / `with` in the keyword table.
-- [[M2_Python_2]] — the module where these were exercised, and the defense questions this note answers.
+- [[Python_2]] — the module where these were exercised, and the defense questions this note answers.
 
 # Sources
 - https://www.geeksforgeeks.org/python/python-try-except/

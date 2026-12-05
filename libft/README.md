@@ -75,7 +75,7 @@ Commit related :
 * Manual Pages (`man`): The primary reference for understanding standard libc functions.
 * Book : [C Programming. A Modern Approach. by K. N. King(Georgia State University)](http://knking.com/books/c2/)
 * [GeeksforGeeks](https://www.geeksforgeeks.org): I liked their diagram to building mental models of memory and data structures.
-* [Obsidian.md](https://obsidian.md/) to take note when working on this project you can find them [here](https://github.com/un418/42.common.core/blob/master/_docs/99_quick_notes/M0_libft.md)
+* [Obsidian.md](https://obsidian.md/) to take note when working on this project you can find them [here](https://github.com/un418/42.common.core/blob/master/_docs/99_Projects/M0/libft.md)
 * Used [libfTester by Tripouille](https://github.com/Tripouille/libftTester) doesn't mean I didn't run my own tests. Check out mine [here](https://github.com/un418/42.common.core/blob/master/libft/test/test.c) (~1500 lines)
 ### AI Usage
 

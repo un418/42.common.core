@@ -98,4 +98,4 @@ Section "Naming Conventions". The rules that matter daily (mechanics — for the
 
 ---
 
-See also: [python_naming.md](python_naming.md) (naming, the judgment layer), [python_module03_concepts.md](../../99_Projects/M2/M2_Python_3_concepts.md) (module 03 exercise-by-exercise), [python_main_guard.md](../02_syntax_flow/python_main_guard.md) (the guard pattern — itself a PEP 8-endorsed idiom), [python_custom_exceptions.md](../04_errors/python_custom_exceptions.md), [python_exception.md](../04_errors/python_exception.md).
+See also: [python_naming.md](python_naming.md) (naming, the judgment layer), [python_module03_concepts.md](../../99_Projects/M2/Python_3_concepts.md) (module 03 exercise-by-exercise), [python_main_guard.md](../02_syntax_flow/python_main_guard.md) (the guard pattern — itself a PEP 8-endorsed idiom), [python_custom_exceptions.md](../04_errors/python_custom_exceptions.md), [python_exception.md](../04_errors/python_exception.md).

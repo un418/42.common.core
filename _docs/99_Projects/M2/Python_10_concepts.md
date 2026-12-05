@@ -654,12 +654,12 @@ This is the module the shelf covers best. **Fluent Python chapters 7 and 9 are, 
 | --- | --- |
 | [python_functions.md](../../02_Python/02_syntax_flow/python_functions.md) | **The direct prerequisite.** Parameters, defaults, `*args`/`**kwargs`, return semantics — re-read before ex1. |
 | [python_keywords.md](../../02_Python/02_syntax_flow/python_keywords.md) | `lambda`, `nonlocal`, `global` — the three keywords the module is built on and the one it forbids. |
-| [M2_Python_7_concepts.md](M2_Python_7_concepts.md) | §3 (Strategy) and §4 (the pattern map). Ex3's `singledispatch` and ex1's combinators are the same problems solved without classes — the strongest cross-module answer you can give. |
+| [Python_7_concepts.md](Python_7_concepts.md) | §3 (Strategy) and §4 (the pattern map). Ex3's `singledispatch` and ex1's combinators are the same problems solved without classes — the strongest cross-module answer you can give. |
 | [python_comprehensions.md](../../02_Python/03_data_types/python_comprehensions.md) | The idiomatic alternative to `map`/`filter`; you need it to explain *why* the subject bans it here. |
 | [python_data_model.md](../../02_Python/03_data_types/python_data_model.md) | `__call__`, descriptors, and what "callable" really means — the layer under `staticmethod`. |
 | [python_idioms.md](../../02_Python/05_style/python_idioms.md) | Where the functional forms are and aren't idiomatic Python. |
 | [python_naming.md](../../02_Python/05_style/python_naming.md) | Naming factories and wrappers — `make_`, `_factory`, and why `wrapper` should never survive `wraps`. |
-| [M2_Python_8_concepts.md](M2_Python_8_concepts.md) | The venv workflow, still expected in this module. |
+| [Python_8_concepts.md](Python_8_concepts.md) | The venv workflow, still expected in this module. |
 
 ### 10.4 Official docs (short, worth the detour)
 

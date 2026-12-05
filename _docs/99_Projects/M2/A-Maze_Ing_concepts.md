@@ -965,11 +965,11 @@ Short items, 3–8 pages each. Two chapters carry this project: **Ch 12 — Data
 
 | Doc | Why, for this project |
 | --- | --- |
-| [M2_Python_4_concepts.md](M2_Python_4_concepts.md) | file I/O, `with`, streams, stderr — §9 and §10 rest entirely on it |
-| [M2_Python_3_concepts.md](M2_Python_3_concepts.md) | lists / tuples / sets / dicts and their trade-offs — the grid and the BFS structures |
-| [M2_Python_6_concepts.md](M2_Python_6_concepts.md) | modules vs packages, `__init__.py`, `__all__` — the vocabulary of §12–§13 |
-| [M2_Python_7_concepts.md](M2_Python_7_concepts.md) | Strategy: the clean way to make the algorithm selectable (bonus) |
-| [M2_Python_5_concepts.md](M2_Python_5_concepts.md) | ABC / Protocol, if you formalize an "algorithm" interface |
+| [Python_4_concepts.md](Python_4_concepts.md) | file I/O, `with`, streams, stderr — §9 and §10 rest entirely on it |
+| [Python_3_concepts.md](Python_3_concepts.md) | lists / tuples / sets / dicts and their trade-offs — the grid and the BFS structures |
+| [Python_6_concepts.md](Python_6_concepts.md) | modules vs packages, `__init__.py`, `__all__` — the vocabulary of §12–§13 |
+| [Python_7_concepts.md](Python_7_concepts.md) | Strategy: the clean way to make the algorithm selectable (bonus) |
+| [Python_5_concepts.md](Python_5_concepts.md) | ABC / Protocol, if you formalize an "algorithm" interface |
 | [python_custom_exceptions.md](../../02_Python/04_errors/python_custom_exceptions.md) | the `MazeError` hierarchy |
 | [python_try_except_raise.md](../../02_Python/04_errors/python_try_except_raise.md) | chaining, `else`/`finally`, what to catch and where |
 | [python_collections.md](../../02_Python/03_data_types/python_collections.md) | `deque`, and picking the right container |

@@ -617,9 +617,9 @@ Neither book teaches Pydantic itself — both point at it as the answer to a gap
 | [python_custom_exceptions.md](../../02_Python/04_errors/python_custom_exceptions.md) | an exception carrying a message plus extra data — exactly what `ValidationError` is, structurally |
 | [python_try_except_raise.md](../../02_Python/04_errors/python_try_except_raise.md)   | the shape of every `main()` in this module: expected failure, caught, reported                    |
 | [python_venv.md](../../02_Python/01_tooling/python_venv.md)                          | the mandatory venv and `pip install` of the subject                                               |
-| [M2_Python_8_concepts.md](M2_Python_8_concepts.md)                                   | the venv / dependency / reproducibility module this one stands on                                 |
+| [Python_8_concepts.md](Python_8_concepts.md)                                         | the venv / dependency / reproducibility module this one stands on                                 |
 | [python_floats.md](../../02_Python/03_data_types/python_floats.md)                   | comparing floats at a threshold — `0.0-100.0` bounds, `> 7.0` signals                             |
-| [M2_Python_5_concepts.md](M2_Python_5_concepts.md)                                   | nominal vs structural typing, ABCs and Protocols — the typing vocabulary Pydantic sits on         |
+| [Python_5_concepts.md](Python_5_concepts.md)                                         | nominal vs structural typing, ABCs and Protocols — the typing vocabulary Pydantic sits on         |
 | [python_data_model.md](../../02_Python/03_data_types/python_data_model.md)           | what properties a type can have, and the invariants that tie them together                        |
 | [python_naming.md](../../02_Python/05_style/python_naming.md)                        | field names *are* a model's public API — they end up in `model_dump()` and the JSON Schema        |
 

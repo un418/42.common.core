@@ -551,8 +551,8 @@ Short items, 3–8 pages each. **Chapter 7 — Classes and Interfaces** (201–2
 
 | Doc | Why, for this project |
 | --- | --- |
-| [M2_Python_5_concepts.md](M2_Python_5_concepts.md) | **The direct prerequisite.** §1 (ABC, `@abstractmethod`, overriding), §5.1–5.3 (abstraction, dispatch, nominal vs structural). Re-read before starting ex0. |
-| [M2_Python_6_concepts.md](M2_Python_6_concepts.md) | §1 (`__init__.py` as the public face), §2 (re-export & aliases), §5 (`F401`, `__all__`). This is what "expose factories only" is built on. |
+| [Python_5_concepts.md](Python_5_concepts.md) | **The direct prerequisite.** §1 (ABC, `@abstractmethod`, overriding), §5.1–5.3 (abstraction, dispatch, nominal vs structural). Re-read before starting ex0. |
+| [Python_6_concepts.md](Python_6_concepts.md) | §1 (`__init__.py` as the public face), §2 (re-export & aliases), §5 (`F401`, `__all__`). This is what "expose factories only" is built on. |
 | [python_classes.md](../../02_Python/02_syntax_flow/python_classes.md) | Class body ordering, and Part B — visibility is only a convention. Directly relevant to the export rule. |
 | [python_custom_exceptions.md](../../02_Python/04_errors/python_custom_exceptions.md) | For ex2's "dedicated exception with a clear message": what to inherit from, where the message goes. |
 | [python_data_model.md](../../02_Python/03_data_types/python_data_model.md) | §"Checking a property at runtime" — the `isinstance` / Protocol / `hasattr` comparison behind `is_valid`. |

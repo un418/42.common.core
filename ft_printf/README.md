@@ -156,7 +156,7 @@ A `make memtest` target also runs the suite under Valgrind to confirm there are 
 * Manual Pages (`man`): The primary reference for understanding standard libc functions.
 * Book: [C Programming. A Modern Approach. by K. N. King (Georgia State University)](http://knking.com/books/c2/)
 * [GeeksforGeeks](https://www.geeksforgeeks.org): I liked their diagrams for building mental models of memory and data structures.
-* [Obsidian.md](https://obsidian.md/) to take notes while working on this project — you can find them [here](https://github.com/un418/42.common.core/blob/master/_docs/99_quick_notes/M1_ft_printf.md).
+* [Obsidian.md](https://obsidian.md/) to take notes while working on this project — you can find them [here](https://github.com/un418/42.common.core/blob/master/_docs/99_Projects/M1/ft_printf.md).
 * Took inspiration from [Tripouille's printfTester](https://github.com/Tripouille/printfTester) to write my own first little tester.
   * try `make tester` and `make test`
 * Took inspiration from [aleksify](https://github.com/aleksify)'s [ft_printf implementation](https://github.com/42lx/ft_printf/blob/main/include/ft_printf.h) for:
