@@ -15,15 +15,13 @@
         "**/bower_components": true
     },
     "python.analysis.usePerProjectEnvironments": true,
-    "python-envs.workspaceSearchPaths": ["**/.venv"],
+    "python-envs.workspaceSearchPaths": [
+        "**/.venv"
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:system",
     "python-envs.pythonProjects": [
         {
-            "path": ".",
-            "envManager": "ms-python.python:venv",
-            "packageManager": "ms-python.python:pip"
-        },
-        {
-            "path": "python_module/P08/ex2",
+            "path": "python_module/P09",
             "envManager": "ms-python.python:venv",
             "packageManager": "ms-python.python:pip"
         }
