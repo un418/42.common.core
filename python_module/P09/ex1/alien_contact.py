@@ -2,7 +2,6 @@
 
 from datetime import datetime
 from enum import Enum
-from typing_extensions import Self
 
 from pydantic import BaseModel, Field, ValidationError, model_validator
 
@@ -29,20 +28,20 @@ class AlienContact(BaseModel):
     # "after": these rules read fields that are already converted and valid.
     # Validators run in declaration order, the first raise stops the others.
     @model_validator(mode='after')
-    def check_contact_id_start_with_ac(self) -> Self:
+    def check_contact_id_start_with_ac(self) -> "AlienContact":
         if not self.contact_id.startswith("AC"):
             raise ValueError('Contact ID must start with "AC" (Alien Contact)')
         return self
 
     @model_validator(mode='after')
-    def check_contact_reports_is_verified(self) -> Self:
+    def check_contact_reports_is_verified(self) -> "AlienContact":
         if self.contact_type == ContactType.PHYSICAL:
             if not self.is_verified:
                 raise ValueError('Physical contact reports must be verified')
         return self
 
     @model_validator(mode='after')
-    def check_telepathic_contact_need_3_witnesses(self) -> Self:
+    def check_telepathic_contact_need_3_witnesses(self) -> "AlienContact":
         if self.contact_type == ContactType.TELEPATHIC:
             if self.witness_count < 3:
                 raise ValueError(
@@ -50,7 +49,7 @@ class AlienContact(BaseModel):
         return self
 
     @model_validator(mode='after')
-    def check_strong_signals_should_include_msg(self) -> Self:
+    def check_strong_signals_should_include_msg(self) -> "AlienContact":
         if self.signal_strength > 7.0:
             if not self.message_received:
                 raise ValueError(
