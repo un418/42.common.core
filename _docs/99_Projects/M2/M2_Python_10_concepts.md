@@ -1,6 +1,6 @@
 # Python Module 10 — Concepts Guide (Functional Programming: Lambdas, Higher-Order Functions, Closures, `functools` & Decorators)
 
-> Subject: *FuncMage — Master the Ancient Arts of Functional Programming* (`_subjects/M2/en.python_mod10.subject.pdf`, v3.2). Eval sheet: `42.secret.repo/P10/Intra Projects Python Module 10 Edit.pdf`. Python ≥ 3.10, flake8 clean, **type hints for all function signatures and return types** (docstrings explicitly *not* required). Authorized: `typing`, `itertools`, `collections.abc` for `Callable`, all builtins, standard library as needed; `functools` and `operator` **only where an exercise lists them**. **Forbidden: external libraries, file I/O, `eval`/`exec`, and global variables.** Five exercises, one file each, `ex0/` … `ex4/`.
+> Subject: *FuncMage — Master the Ancient Arts of Functional Programming* (`_subjects/M2/en.python_mod10.subject.pdf`, v3.2). Python ≥ 3.10, flake8 clean, **type hints for all function signatures and return types** (docstrings explicitly *not* required). Authorized: `typing`, `itertools`, `collections.abc` for `Callable`, all builtins, standard library as needed; `functools` and `operator` **only where an exercise lists them**. **Forbidden: external libraries, file I/O, `eval`/`exec`, and global variables.** Five exercises, one file each, `ex0/` … `ex4/`.
 
 ---
 
@@ -38,7 +38,7 @@ The five exercises are one idea stepped up five times.
                   └──────────────────────────────────────┘
 ```
 
-**A decorator is not a new concept.** It is a higher-order function (ex1) that returns a closure (ex2), with one line of syntax on top. If you can say that sentence and then draw the arrow from ex1 through ex2 to ex4, you have explained the module. The eval sheet's *Code Quality and Understanding* section asks for exactly these five explanations, in this order.
+**A decorator is not a new concept.** It is a higher-order function (ex1) that returns a closure (ex2), with one line of syntax on top. If you can say that sentence and then draw the arrow from ex1 through ex2 to ex4, you have explained the module. Be ready to give these five explanations, in this order.
 
 ### The one caveat: Python is not a functional language
 
@@ -189,7 +189,7 @@ tick.__closure__              # (<cell at 0x…: int object at 0x…>,)
 tick.__closure__[0].cell_contents   # the current value
 ```
 
-**Every call to `make_counter()` creates a fresh cell.** That is why two counters are independent — the eval sheet checks exactly this (*"Create multiple counters and verify they maintain separate state"*), and the one-sentence answer is "each call to the factory builds a new frame, so each closure captures a different cell".
+**Every call to `make_counter()` creates a fresh cell.** That is why two counters are independent — show it by creating two counters side by side, and the one-sentence answer is "each call to the factory builds a new frame, so each closure captures a different cell".
 
 ### LEGB — the lookup order
 
@@ -202,7 +202,7 @@ tick.__closure__[0].cell_contents   # the current value
 
 **Lexical (static) scoping** means the chain is determined by *where the code is written*, not by who called it. Python decides at **compile time** whether a name is local, free, or global — that is why `count += 1` without `nonlocal` raises `UnboundLocalError` rather than reading the outer value: the assignment made `count` local for the whole function body, including the read on its right-hand side.
 
-### `global` vs `nonlocal` — the subject asks, and the eval sheet enforces
+### `global` vs `nonlocal` — the subject asks
 
 > *"Why is `global` forbidden, but `nonlocal` allowed? What are the key differences?"*
 
@@ -213,7 +213,7 @@ tick.__closure__[0].cell_contents   # the current value
 | Scope of the effect | the entire program | the one closure |
 | Testability | shared mutable state, order-dependent, unresettable | state is per-instance and dies with the closure |
 
-The reason the subject bans one and requires the other: **both mutate state, but only one of them keeps the state private.** A `global` counter is shared by every caller, cannot be created twice, and leaks between tests. A closure counter is created fresh per call, invisible from outside, and garbage-collected when dropped. That is encapsulation *without a class* — which is why the eval sheet also demands *"no class definitions"* in this exercise. `memory_vault()` is the proof: two functions, `store` and `recall`, sharing one private dict through their common enclosing scope. **A closure is an object with one method; an object is a closure with many.**
+The reason the subject bans one and requires the other: **both mutate state, but only one of them keeps the state private.** A `global` counter is shared by every caller, cannot be created twice, and leaks between tests. A closure counter is created fresh per call, invisible from outside, and garbage-collected when dropped. That is encapsulation *without a class* — which is why this exercise has no class definitions. `memory_vault()` is the proof: two functions, `store` and `recall`, sharing one private dict through their common enclosing scope. **A closure is an object with one method; an object is a closure with many.**
 
 ### The late-binding trap
 
@@ -254,15 +254,11 @@ functools.reduce(operator.add, [])               # TypeError: reduce() of empty 
                                                  #            with no initial value
 ```
 
-> Eval sheet: *"What happens if you call reduce on an empty list without an initializer?"*
-
-`TypeError`, and that is precisely why the subject specifies *"If spells is empty, return 0"* — either short-circuit before reducing, or pass an initial value. Note the second option is only *correct* for `add`; the identity element differs per operation (`0` for add, `1` for multiply), and for `max`/`min` there is no identity at all. That asymmetry is the interesting half of the exercise.
+**What happens if you call `reduce` on an empty list without an initializer?** `TypeError`, and that is precisely why the subject specifies *"If spells is empty, return 0"* — either short-circuit before reducing, or pass an initial value. Note the second option is only *correct* for `add`; the identity element differs per operation (`0` for add, `1` for multiply), and for `max`/`min` there is no identity at all. That asymmetry is the interesting half of the exercise.
 
 `operator` supplies `add`, `mul`, `sub`, `truediv`, `itemgetter`, `attrgetter` — function versions of the syntax operators. It has **no `max`/`min`**, because those are already builtins.
 
-> Eval sheet: *"Ask the learner to explain how are handled 'min' and 'max'. Do you know other solutions?"*
-
-Three answers, in increasing quality: a `lambda a, b: a if a > b else b` passed to `reduce`; the **builtin `max` used as the two-argument reducer** (`reduce(max, spells)` — `max` is itself a binary function, which is the neat one); or simply `max(spells)`, since reducing is what `max` already does. Have all three, and say which you'd ship.
+**How do you handle `min` and `max`, and what other solutions exist?** Three answers, in increasing quality: a `lambda a, b: a if a > b else b` passed to `reduce`; the **builtin `max` used as the two-argument reducer** (`reduce(max, spells)` — `max` is itself a binary function, which is the neat one); or simply `max(spells)`, since reducing is what `max` already does. Have all three, and say which you'd ship.
 
 ### `partial` — freeze arguments
 
@@ -275,15 +271,13 @@ fire(target="sword")          # enchant(power=50, element="fire", target="sword"
 
 | Detail | Consequence |
 | ------ | ----------- |
-| `type(fire) is functools.partial` | **the eval sheet checks this literally** — a lambda wrapper fails the test |
+| `type(fire) is functools.partial` | `True` — a lambda wrapper is a plain `function`, not a `partial` |
 | positional args are frozen from the left | they cannot be overridden later |
 | keyword args are defaults | a later call **can** override them |
 | `fire.func`, `fire.args`, `fire.keywords` | introspectable, unlike a lambda's captured cell |
 | `callable(fire)` | `True` — a `partial` is not a function but is callable |
 
-> Eval sheet: *"Does `partial_enchanter()` use `functools.partial` to create specialized functions (not lambdas wrapping calls)?"* … *"Verify `type(result['fire_enchant']) is functools.partial`"*
-
-That check is the exercise's whole point. `lambda target: enchant(50, "fire", target)` does the same job and is *not* the same object — it is opaque, unpicklable, and reports `<lambda>` in a traceback. This is Effective Python's Item 39 (*Prefer `functools.partial` over lambda expressions for glue functions*), and citing it by name is free credit.
+Using a real `partial` rather than a lambda wrapping the call is the exercise's whole point. `lambda target: enchant(50, "fire", target)` does the same job and is *not* the same object — it is opaque, unpicklable, and reports `<lambda>` in a traceback. This is Effective Python's Item 39 (*Prefer `functools.partial` over lambda expressions for glue functions*), and citing it by name is free credit.
 
 ### `lru_cache` — memoization
 
@@ -298,13 +292,11 @@ def fib(n: int) -> int:
 | Naive recursive fib is **O(2ⁿ)**; memoized it is **O(n)** | the measurable point of the exercise |
 | The recursive call must go through the **decorated** name | calling an inner undecorated helper caches nothing |
 | Arguments must be **hashable** | a `list` argument raises `TypeError` |
-| `fib.cache_info()` → `CacheInfo(hits, misses, maxsize, currsize)` | the eval sheet checks `hits > 0` after `fib(10)` then `fib(5)` |
+| `fib.cache_info()` → `CacheInfo(hits, misses, maxsize, currsize)` | proves the cache works: `hits > 0` after `fib(10)` then `fib(5)` |
 | `fib.cache_clear()`, `fib.__wrapped__` | reset, and the original undecorated function |
 | `maxsize=None` never evicts | on a long-lived process or a method, that is a memory leak |
 
-> Eval sheet: *"What is the difference between memoization and simply storing results in a global dict?"*
-
-The full answer: a global dict is a global variable (**forbidden here**), shared across every caller, never bounded, never evicted, has no thread-safety, no statistics, no reset, and must be keyed by hand — while `lru_cache` keeps the cache in the function's own closure, bounds it with an **LRU eviction policy**, is thread-safe, and gives you `cache_info()`. Same idea, and every difference is on the engineering side.
+**Memoization vs simply storing results in a global dict?** The full answer: a global dict is a global variable (**forbidden here**), shared across every caller, never bounded, never evicted, has no thread-safety, no statistics, no reset, and must be keyed by hand — while `lru_cache` keeps the cache in the function's own closure, bounds it with an **LRU eviction policy**, is thread-safe, and gives you `cache_info()`. Same idea, and every difference is on the engineering side.
 
 ### `singledispatch` — polymorphism without classes
 
@@ -320,7 +312,7 @@ def _(spell: int) -> str: ...      # dispatch is read from the ANNOTATION
 Dispatch is on the runtime type of the **first argument**, resolved through that type's MRO. Three consequences that make good questions:
 
 - **`bool` is a subclass of `int`**, so `cast(True)` reaches the `int` handler unless `bool` is registered explicitly.
-- **`float` is not an `int`** and has no numeric-tower fallback here — an unregistered `float` lands on the base function. The eval sheet says *"Try also with a float"*, so this is being checked on purpose.
+- **`float` is not an `int`** and has no numeric-tower fallback here — an unregistered `float` lands on the base function. Try it with a float before the defense.
 - Registration for a **subclass** wins over its base, by MRO — the same linearization you learned in module 07.
 
 It is the functional-style counterpart to module 07's polymorphism: instead of `Creature.attack()` overridden per subclass, one function with per-type implementations attached from outside. Effective Python Item 50 compares the two directly, and being able to say *"this is `isinstance`-dispatch made extensible, and it's the alternative to the ABC design of P07"* connects two modules in one sentence.
@@ -366,7 +358,7 @@ def deco(func):
 | `help(f)` and tracebacks are useless | correct |
 | `inspect.signature(f)` shows `(*args, **kwargs)` | follows `__wrapped__` to the real signature |
 
-This bites in ex4 directly: `spell_timer` must print `"Casting function_name..."`, and the name it has access to is `func.__name__` — the *original*, because the wrapper closed over `func`. But any *other* decorator stacked on top would see `wrapper` unless you used `wraps`. The eval sheet checks its presence explicitly; the interesting part is being able to say what breaks without it.
+This bites in ex4 directly: `spell_timer` must print `"Casting function_name..."`, and the name it has access to is `func.__name__` — the *original*, because the wrapper closed over `func`. But any *other* decorator stacked on top would see `wrapper` unless you used `wraps`. The interesting part is being able to say what breaks without it.
 
 ### The three-level shape of a parameterized decorator
 
@@ -397,7 +389,7 @@ class MageGuild:
     def cast_spell(self, spell_name: str, power: int) -> str    # power is args[2] — self shifted it
 ```
 
-A wrapper that reaches for a fixed positional index works in one case and silently misreads the other; and either can be called with `power=` as a keyword, which puts it in `**kwargs` instead of `*args`. Decide how the wrapper locates the power value and make that decision explicit — by position, by keyword, or by inspecting the signature. This is the one genuinely non-obvious piece of design in the module, and the eval sheet tests both call sites (*"Does `cast_spell` use `power_validator` with `min_power=10`?"* plus *"Test `power_validator` with valid and invalid power levels"*). Work it out before the defense rather than during it.
+A wrapper that reaches for a fixed positional index works in one case and silently misreads the other; and either can be called with `power=` as a keyword, which puts it in `**kwargs` instead of `*args`. Decide how the wrapper locates the power value and make that decision explicit — by position, by keyword, or by inspecting the signature. This is the one genuinely non-obvious piece of design in the module: test both call sites, with valid and invalid power levels. Work it out before the defense rather than during it.
 
 ### `retry_spell` — read the expected output as a specification
 
@@ -419,7 +411,7 @@ Three attempts, **two** retry messages. The message is printed *after a failure 
 | Can read/return the class | via `type(self)` | yes — the alternate-constructor pattern | no |
 | Why use it | behaviour tied to one object | factories, class-level polymorphism | **a function that belongs in the class's namespace and needs nothing from it** |
 
-`validate_mage_name` is the textbook case: a pure predicate on a string, conceptually part of `MageGuild`, needing neither the instance nor the class. Callable as `MageGuild.validate_mage_name("Alex")` *and* as `guild.validate_mage_name("Alex")` — the eval sheet checks the first (*"Verify staticmethod works without instance"*).
+`validate_mage_name` is the textbook case: a pure predicate on a string, conceptually part of `MageGuild`, needing neither the instance nor the class. Callable as `MageGuild.validate_mage_name("Alex")` *and* as `guild.validate_mage_name("Alex")` — make sure the first one works.
 
 Under the hood, `staticmethod` is itself a decorator returning a descriptor that skips the binding step ordinary functions go through — which is the honest answer to "how does it work?", and a nice callback to the data-model material. Since Python 3.10, `staticmethod` objects are also directly callable, so the old "you can't call it from inside the class body" caveat no longer applies.
 
@@ -433,39 +425,27 @@ For the first: timing, validation, and retrying are **cross-cutting concerns** �
 
 ---
 
-## 6. The evaluator's own questions — consolidated
+## 6. Be ready to explain — consolidated
 
-From `Intra Projects Python Module 10 Edit.pdf`. These are the checks that appear verbatim on the scale, so rehearse them literally.
+| Where      | What to be able to show or explain                                                                                                                                        |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Everywhere | No global variables, no file I/O; dependencies installed in a virtual environment (module 08 carries over).                                                               |
+| ex0        | Why a lambda here and not a `def` (and when the reverse is true).                                                                                                         |
+| ex1        | What makes functions first-class: passed as arguments, returned from functions.                                                                                           |
+| ex2        | State without `global` and without a class; what happens when you recall a missing key.                                                                                   |
+| ex3        | `reduce` on an empty list; `min`/`max` without `operator`; `partial` vs lambda; `cache_info()` after repeated calls; memoization vs a global dict; dispatch on a `float`. |
+| ex4        | Why `functools.wraps`, and what breaks without it.                                                                                                                        |
+| Module     | lambda vs `def`; first-class functions; closures and lexical scope; what `functools` brings; how decorators transform functions.                                          |
+| Typing     | Type hints on every function and method (parameters and return values); docstrings optional.                                                                              |
 
-| Where | The question or check |
-| ----- | --------------------- |
-| Preliminaries | *"Ensure the learner avoided Global variables and File I/O operations."* |
-| Preliminaries | *"Ensure all dependencies are installed via proper package management in a virtual environment."* (module 08 carries over) |
-| ex0 | *"Verify that lambda expressions are used appropriately (not `def` functions for simple operations)."* |
-| ex1 | *"Verify that functions are treated as first-class citizens (passed as arguments, returned from functions)."* |
-| ex2 | *"Verify there is no use of 'global' keyword, and no class definitions."* |
-| ex2 | *"Store 3 values, recall all 3, recall 1 missing key. Ask reviewee to explain what happens."* |
-| ex3 | *"What happens if you call reduce on an empty list without an initializer?"* |
-| ex3 | *"What is the difference between memoization and simply storing results in a global dict?"* |
-| ex3 | *"How are handled 'min' and 'max'? Do you know other solutions?"* |
-| ex3 | `type(result['fire_enchant']) is functools.partial` — and `cache_info()` with `hits > 0` after `fib(10)` then `fib(5)` |
-| ex3 | *"Check single dispatch handles different types appropriately. Try also with a float."* |
-| ex4 | *"Check that `functools.wraps` is used to preserve function metadata."* |
-| Quality | *"Can the learner explain the difference between lambda and def functions?"* |
-| Quality | *"Can the learner explain what makes functions 'first-class citizens'?"* |
-| Quality | *"Does the learner understand how closures capture lexical scope?"* |
-| Quality | *"Can the learner explain the benefits of functools utilities?"* |
-| Quality | *"Does the learner understand how decorators transform functions?"* |
-| Quality | *"Are type hints REQUIRED for all functions and methods (parameters and return values)?"* — **yes**; *"Docstrings are NOT required for this module."* |
-
-Note what the scale does **not** mention: mypy. The subject asks for type hints on all signatures; the scale checks flake8 only. Running mypy anyway costs nothing and catches the `Callable` sloppiness.
+Run mypy too: the subject asks for type hints on every signature, and mypy catches the `Callable` sloppiness flake8 never sees.
 
 ---
 
 ## 7. Module-wide rules & traps
 
-- **No global variables. No file I/O. No `eval`/`exec`. No external libraries.** All four are in the Forbidden list and the first two are checked in the Preliminaries — a single module-level mutable is a flag, not a remark.
-- **No classes in ex2.** The eval sheet says so explicitly; the whole point is state without a class. (ex4 has the only class in the module.)
+- **No global variables. No file I/O. No `eval`/`exec`. No external libraries.** All four are in the Forbidden list — a single module-level mutable is a flag, not a remark.
+- **No classes in ex2.** The whole point is state without a class. (ex4 has the only class in the module.)
 - **`Callable` comes from `collections.abc`**, not `typing` — the subject states it and then asks about it. `typing.Callable` is deprecated since 3.9.
 - **Type hints on every signature and return**, including the nested `wrapper` functions inside decorators. Annotating a decorator honestly is genuinely awkward — `Callable[..., Any]` is the pragmatic floor, `ParamSpec` (3.10+) is the precise answer if you want to go further.
 - **flake8 E731** — never `name = lambda …`. Pass lambdas, don't bind them.
@@ -476,7 +456,7 @@ Note what the scale does **not** mention: mypy. The subject asks for type hints 
 - **`functools.wraps` on every wrapper**, including the ones inside decorator factories.
 - **Each exercise's Authorized list is narrower than the module's.** `functools`/`operator` are ex3's; `functools.wraps` and `staticmethod` are ex4's; ex0 gets six builtins and nothing else. Do not let an ex3 import drift into ex0.
 - **`time.sleep` is offered for simulation** — keep the durations small. A defense that takes 30 seconds to print four lines is its own kind of failure, and the timer only needs to show three decimals of something.
-- **`data_generator.py` is part of the review.** The scale says *"Using `data_generator.py` in attachments to generate sample data"* for four of the five exercises: your functions will be run against data you did not write. Test with it beforehand — empty lists, ties, missing keys, a `float` for the dispatcher.
+- **`data_generator.py` is part of the review.** Expect your functions to be run against data you did not write. Test with it beforehand — empty lists, ties, missing keys, a `float` for the dispatcher.
 - **No unexpected termination.** `max()` on an empty list, an unhandled `KeyError` in the vault, an unregistered dispatch type — each of these is one `ValueError` away from ending the review.
 - **Verify from a fresh clone**, `__pycache__` never committed.
 - **Defense framing, from the subject:** *"During peer-review, you may be asked to explain functional programming concepts, demonstrate how closures work, or show how decorators transform functions. Focus on understanding the concepts, not just the implementation."* Followed immediately by *"Avoid over-engineering."* Both halves are graded.
@@ -644,7 +624,7 @@ This is the module the shelf covers best. **Fluent Python chapters 7 and 9 are, 
 | ---- | ------- | --- |
 | **33 — Know How Closures Interact with Variable Scope and `nonlocal`** | **145** | **ex2, the whole exercise, in six pages.** Read it first. |
 | **38 — Define Function Decorators with `functools.wraps`** | **166** | ex4; the "without wraps everything lies" demonstration |
-| **39 — Prefer `functools.partial` over lambda Expressions for Glue Functions** | **169** | ex3 — and the exact reason the eval sheet checks `type(...) is functools.partial` |
+| **39 — Prefer `functools.partial` over lambda Expressions for Glue Functions** | **169** | ex3 — the exact reason a `partial` beats a lambda here |
 | **50 — Consider `functools.singledispatch` for Functional-Style Programming Instead of Object-Oriented Polymorphism** | **210** | ex3, and the bridge back to P07's ABCs |
 | 48 — Accept Functions Instead of Classes for Simple Interfaces | 201 | ex1's design argument, stated as a rule |
 | 40 — Use Comprehensions Instead of `map` and `filter` | 173 | the objection to ex0's style; have the answer ready, don't apply it |
@@ -679,7 +659,7 @@ This is the module the shelf covers best. **Fluent Python chapters 7 and 9 are, 
 | [python_data_model.md](../../02_Python/03_data_types/python_data_model.md) | `__call__`, descriptors, and what "callable" really means — the layer under `staticmethod`. |
 | [python_idioms.md](../../02_Python/05_style/python_idioms.md) | Where the functional forms are and aren't idiomatic Python. |
 | [python_naming.md](../../02_Python/05_style/python_naming.md) | Naming factories and wrappers — `make_`, `_factory`, and why `wrapper` should never survive `wraps`. |
-| [M2_Python_8_concepts.md](M2_Python_8_concepts.md) | The venv the eval sheet's Preliminaries still checks for. |
+| [M2_Python_8_concepts.md](M2_Python_8_concepts.md) | The venv workflow, still expected in this module. |
 
 ### 10.4 Official docs (short, worth the detour)
 

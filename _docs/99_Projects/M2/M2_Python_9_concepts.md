@@ -26,10 +26,10 @@ That single sentence is the module. Everything else is which rules you can expre
    │  1. per-field: type + coercion │  crew_size must be an int
    │     annotation                 │
    ├────────────────────────────────┤
-   │  2. per-field: constraints     │  ...between 1 and 20        ← Field(ge=1, le=20)   ex0
+   │  2. per-field: constraints     │...between 1 and 20←Field(ge=1, le=20) - ex0
    │     Field(...)                 │
    ├────────────────────────────────┤
-   │  3. cross-field: the model     │  a long mission needs 50%   ← @model_validator      ex1/ex2
+   │  3. cross-field: the model     │ a long mission needs 50%←@model_validator      ex1/ex2
    │     as a whole                 │  experienced crew
    └────────────────────────────────┘
                 │

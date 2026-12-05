@@ -346,23 +346,23 @@ Terms in **bold** are the ones an evaluator can legitimately ask you to define o
 
 ### 6.3 Configuration & secrets
 
-| Term | Definition |
-| ---- | ---------- |
-| **Environment variable** | A string→string pair given to a process at exec and inherited by its children. |
-| **`os.environ`** | Python's live view of them; mutations affect this process and future children only, never the parent shell. |
-| **`os.getenv` / `os.environ.get`** | Read with a default; the value is **always** a `str` or `None`. |
-| **`.env` file** | A plain-text `KEY=value` file, loaded by a library. Not encrypted, not a shell script, never committed. |
-| **`python-dotenv`** | The library that parses `.env` and injects it into `os.environ`; `load_dotenv(override=False)` by default. |
-| **Precedence / override** | Real env vars beat `.env`, which beats in-code defaults — the behaviour the reviewer tests directly. |
-| **`.env.example`** | The committed template listing required keys with fake values; documents the configuration surface. |
-| **Twelve-Factor App, factor III** | *Store config in the environment* — the doctrine this whole exercise implements. |
-| **Secret** | A credential whose disclosure is the incident: API key, DB password, token. |
-| **Secret rotation** | Invalidating and reissuing a credential — the **only** real remedy after a leak. |
-| **Secret manager** | Vault, AWS Secrets Manager, the platform's env-var store — what replaces `.env` outside development. |
-| **Fail-fast** | Refusing to start when required configuration is absent; typically enabled in production, not in dev. |
-| **Configuration validation** | Checking presence, type, and range of config at startup rather than at first use. |
-| **Masking** | Printing status or a truncated prefix instead of the value; note the subject's own output does exactly this. |
-| **`.gitignore`** | Path patterns git refuses to stage — verified with `git check-ignore -v`, not by eye. |
+| Term                               | Definition                                                                                                   |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Environment variable**           | A string→string pair given to a process at exec and inherited by its children.                               |
+| **`os.environ`**                   | Python's live view of them; mutations affect this process and future children only, never the parent shell.  |
+| **`os.getenv` / `os.environ.get`** | Read with a default; the value is **always** a `str` or `None`.                                              |
+| **`.env` file**                    | A plain-text `KEY=value` file, loaded by a library. Not encrypted, not a shell script, never committed.      |
+| **`python-dotenv`**                | The library that parses `.env` and injects it into `os.environ`; `load_dotenv(override=False)` by default.   |
+| **Precedence / override**          | Real env vars beat `.env`, which beats in-code defaults — the behaviour the reviewer tests directly.         |
+| **`.env.example`**                 | The committed template listing required keys with fake values; documents the configuration surface.          |
+| **Twelve-Factor App, factor III**  | *Store config in the environment* — the doctrine this whole exercise implements.                             |
+| **Secret**                         | A credential whose disclosure is the incident: API key, DB password, token.                                  |
+| **Secret rotation**                | Invalidating and reissuing a credential — the **only** real remedy after a leak.                             |
+| **Secret manager**                 | Vault, AWS Secrets Manager, the platform's env-var store — what replaces `.env` outside development.         |
+| **Fail-fast**                      | Refusing to start when required configuration is absent; typically enabled in production, not in dev.        |
+| **Configuration validation**       | Checking presence, type, and range of config at startup rather than at first use.                            |
+| **Masking**                        | Printing status or a truncated prefix instead of the value; note the subject's own output does exactly this. |
+| **`.gitignore`**                   | Path patterns git refuses to stage — verified with `git check-ignore -v`, not by eye.                        |
 
 ---
 

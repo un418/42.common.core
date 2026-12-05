@@ -12,13 +12,13 @@ Every Python file has a built-in variable `__name__`:
 
 So `if __name__ == "__main__":` guards code so it only runs on direct execution, never on import. It marks the program's **entry point**.
 
-### Understanding check — expect these exact questions
+### Understanding check — be ready to answer
 
-**Q: "What could happen if you remove the `if __name__ == "__main__":` line?"** The program still works when run directly, but if anyone imports the file, all the top-level code (prints, tests, object creation) runs immediately as a side effect of the import. You lose control over *when* the code executes.
+**Q: What happens if you remove the `if __name__ == "__main__":` line?** The program still works when run directly, but if anyone imports the file, all the top-level code (prints, tests, object creation) runs immediately as a side effect of the import. You lose control over *when* the code executes.
 
-**Q: "When would this code NOT run?"** When the file is imported as a module instead of executed directly — `__name__` is then the module name, not `"__main__"`, so the guarded block is skipped.
+**Q: When is the guarded block skipped?** When the file is imported as a module instead of executed directly — `__name__` is then the module name, not `"__main__"`, so the guarded block is skipped.
 
-**Q: "Why is this pattern important?"** It separates *reusable definitions* (classes, functions) from *executable script code*. It's the foundation for imports (an upcoming project): your classes can be imported elsewhere without triggering your test code.
+**Q: Why does this pattern matter?** It separates *reusable definitions* (classes, functions) from *executable script code*. It's the foundation for imports (an upcoming project): your classes can be imported elsewhere without triggering your test code.
 
 ### The shebang — you WILL be asked to live-edit this
 
@@ -34,7 +34,7 @@ The subject warns: *"The evaluation will ask you to update your script live to u
 - The file also needs the execute permission: `chmod +x ft_garden_intro.py`.
 - Without a shebang, `./file.py` fails (or is run by the shell); `python3 file.py` works either way because you named the interpreter yourself.
 
-The eval sheet asks to launch the program **with and without a shebang** — practice both.
+Practice launching the program **with and without a shebang**.
 
 ---
 
@@ -83,7 +83,7 @@ class Plant:
 
 `self` is the instance the method was called on. `rose.grow()` is equivalent to `Plant.grow(rose)`: Python passes the object as the first parameter automatically. That's how the same method can act on different objects.
 
-### Key points the evaluator verifies
+### Key points to get right
 
 - **Method definition within a class** (indented under `class`, first param `self`).
 - **Method calls on instances**: `rose.grow()`, not `grow(rose)`.
@@ -145,10 +145,10 @@ Controlled access goes through methods:
 - `get_height()`, `get_age()` — safe **read** access.
 - `set_height(value)`, `set_age(value)` — **write** access with **validation before storing**: negative values are rejected, an error message is printed **from the class**, and the data is left **unchanged** (or the plant is created with default values if the invalid value came in at construction time).
 
-### Test scenarios the evaluator runs
+### Test scenarios to try
 
 - Valid updates work; invalid updates are rejected **with a message** and state is untouched afterwards (the example shows `Current state:` still valid at the end).
-- Invalid values at `__init__` time are also caught (eval sheet: *"during initialization or in later updates"*).
+- Invalid values at `__init__` time are also caught, not only in later updates.
 - No crash on invalid input — reject, print, continue.
 
 ---
@@ -187,7 +187,7 @@ Plant  (base: name, height, age, grow(), age(), show(), getters/setters)
 
 ### Method overriding
 
-Defining a method with the **same name** in the child **replaces** the parent's version for instances of the child. Python looks the method up on the instance's class first, then walks up the parent chain (the **MRO**, Method Resolution Order — good keyword to drop at defense). The eval sheet requires at least `show()` overridden, either by calling `super().show()` and adding lines, or by fully re-implementing it.
+Defining a method with the **same name** in the child **replaces** the parent's version for instances of the child. Python looks the method up on the instance's class first, then walks up the parent chain (the **MRO**, Method Resolution Order — good keyword to drop at defense). Override at least `show()`, either by calling `super().show()` and adding lines, or by fully re-implementing it.
 
 `Vegetable` also overrides `grow()`/`age()` to increase `nutritional_value`, calling `super().grow()` / `super().age()` so the base behavior still happens.
 
@@ -200,7 +200,7 @@ Defining a method with the **same name** in the child **replaces** the parent's 
 
 ## 7. Ex6 — ADVANCED OOP (Garden Analytics)
 
-This exercise combines five concepts. The eval sheet says the evaluator will ask you to **explain each one you implemented** — and discuss *when to use which*.
+This exercise combines five concepts. Be ready to **explain each one you implemented**, and *when to use which*.
 
 ### 7.1 Instance methods vs class methods vs static methods vs functions
 
@@ -224,7 +224,7 @@ class Plant:
 
 Both `@decorator` syntax and the explicit call form (`is_older = staticmethod(is_older)`) are accepted — know that both exist.
 
-**"When to use each type of method?"** (Advanced concepts discussion — prepare this answer):
+**When to use each type of method?** (prepare this answer):
 
 - Needs the object's data → **instance method**.
 - Creates or describes instances without having one yet (factory, "anonymous plant"), or must behave correctly through inheritance (`cls` is the *actual* subclass, so `Flower.anonymous()` would build a `Flower`) → **class method**.
@@ -288,22 +288,22 @@ class Plant:
 
 Each `Plant` creates its own `Stats` instance (e.g. in `__init__`: `self._stats = Plant.Stats()`), which encapsulates the counters (grow/age/show call counts) plus a display method. The outer class's methods increment the counters.
 
-**"Benefits of nested classes?"** (prepare this answer):
+**Benefits of nested classes?** (prepare this answer):
 
 - **Namespacing / signaling ownership**: `Stats` only makes sense in the context of a `Plant`; nesting states that relationship in the code itself.
 - **Encapsulation of a helper component**: the statistics system is an internal detail of `Plant`, not a top-level concept of the program.
 - Honest nuance worth saying: Python nested classes are mostly *organizational* — the inner class gets no special access to the outer instance (unlike Java inner classes).
 
-**Nested class override through inheritance** (explicitly on the eval sheet): a subclass can define its **own nested class with the same name**, replacing the parent's version for that subclass — e.g. `Tree.Stats` extends/overrides `Plant.Stats` to add the `produce_shade()` counter. For the override to take effect, the attribute lookup must go through the actual class (e.g. instantiate via `self.Stats()` / `type(self).Stats()` rather than hard-coding `Plant.Stats()` — that lookup respects inheritance the same way method lookup does).
+**Nested class override through inheritance**: a subclass can define its **own nested class with the same name**, replacing the parent's version for that subclass — e.g. `Tree.Stats` extends/overrides `Plant.Stats` to add the `produce_shade()` counter. For the override to take effect, the attribute lookup must go through the actual class (e.g. instantiate via `self.Stats()` / `type(self).Stats()` rather than hard-coding `Plant.Stats()` — that lookup respects inheritance the same way method lookup does).
 
 ### 7.3 Inheritance chains (A → B → C)
 
 Required chain: `Plant → Flower → Seed`. `Seed` inherits from `Flower` (which inherits from `Plant`), adds a seed count once bloomed, and improves `show()` accordingly.
 
 - Each level's `__init__`/`show()` calls `super()` so the whole chain runs: `Seed.show()` → `Flower.show()` → `Plant.show()`.
-- **"Explain the inheritance chain design choices"** (prepare): each level adds exactly one layer of specialization; a Seed *is a* Flower *is a* Plant, so anything that works on a Plant (like the standalone stats function) works on a Seed for free — that's **polymorphism**. Deep chains have costs too (rigidity), which is why you keep them short and meaningful.
+- **Why this inheritance chain?** (prepare): each level adds exactly one layer of specialization; a Seed *is a* Flower *is a* Plant, so anything that works on a Plant (like the standalone stats function) works on a Seed for free — that's **polymorphism**. Deep chains have costs too (rigidity), which is why you keep them short and meaningful.
 
-### 7.4 The standalone statistics function (required, and specifically tested)
+### 7.4 The standalone statistics function (required)
 
 One function, **outside any class**, that displays statistics **for any kind of plant**:
 
@@ -353,9 +353,9 @@ One-sentence defense answer: *annotations are evaluated at definition time, but 
 
 ---
 
-## 8. Concept cheat-sheet (uppercase words from the eval sheet)
+## 8. Concept cheat-sheet
 
-| Eval keyword                    | One-sentence definition to say out loud                                                                                                                 |
+| Keyword                         | One-sentence definition to say out loud                                                                                                                 |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **CLASS**                       | A blueprint describing the attributes and behaviors shared by all objects of one kind.                                                                  |
 | **METHODS**                     | Functions defined in a class that act on an instance through `self`, changing or reading its state.                                                     |
