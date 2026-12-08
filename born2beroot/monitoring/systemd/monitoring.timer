@@ -1,0 +1,14 @@
+# path: /etc/systemd/system/monitoring.timer
+
+[Unit]
+Description=Run monitoring.sh at boot and every 10 minutes
+
+[Timer]
+# no need for 'Unit=...' if name match systemd know what to do
+# Unit=monitoring.service 
+OnBootSec=0
+OnUnitActiveSec=10min
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

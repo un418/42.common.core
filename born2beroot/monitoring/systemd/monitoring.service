@@ -1,0 +1,21 @@
+# path: /etc/systemd/system/monitoring.service
+
+[Unit]
+Description=Born2beroot monitoring broadcast (wall)
+
+After=network-online.target
+
+# For demo if time during eval
+# After=multi-user.target
+
+# Max 5 retries per 5 min
+StartLimitIntervalSec=5min
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/monitoring.sh
+
+# Replay: retry on failure (cron can't do this natively)
+Restart=on-failure
+RestartSec=20s
