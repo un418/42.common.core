@@ -1,6 +1,6 @@
 # Python Module 10 — Concepts Guide (Functional Programming: Lambdas, Higher-Order Functions, Closures, `functools` & Decorators)
 
-> Subject: *FuncMage — Master the Ancient Arts of Functional Programming* (`_subjects/M2/en.python_mod10.subject.pdf`, v3.2). Python ≥ 3.10, flake8 clean, **type hints for all function signatures and return types** (docstrings explicitly *not* required). Authorized: `typing`, `itertools`, `collections.abc` for `Callable`, all builtins, standard library as needed; `functools` and `operator` **only where an exercise lists them**. **Forbidden: external libraries, file I/O, `eval`/`exec`, and global variables.** Five exercises, one file each, `ex0/` … `ex4/`.
+> Subject: *FuncMage — Master the Ancient Arts of Functional Programming* (`_subjects/M2/en.python_mod10.v3.2.subject.pdf`, v3.2). Python ≥ 3.10, flake8 clean, **type hints for all function signatures and return types** (docstrings explicitly *not* required). Authorized: `typing`, `itertools`, `collections.abc` for `Callable`, all builtins, standard library as needed; `functools` and `operator` **only where an exercise lists them**. **Forbidden: external libraries, file I/O, `eval`/`exec`, and global variables.** Five exercises, one file each, `ex0/` … `ex4/`.
 
 ---
 

@@ -1,6 +1,6 @@
 # Python Module 09 — Concepts Guide (Pydantic Models & Validation)
 
-> Subject: *Cosmic Data — Discover Pydantic Models & Validation* (`_subjects/M2/en.python_mod09.subject.pdf`, v3.0). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, "exception handling should protect the data streams from corruption". **Pydantic 2.x, installed with pip, inside a virtual environment** — mandatory for every exercise. Authorized per exercise: **None** beyond Pydantic; the preamble adds all built-ins, all standard classes with their methods, and the standard library (`json`, `csv`, `datetime`, … — so `enum` and `typing` too). The v1 API is explicitly ruled out: *"Avoid deprecated decorators like @validator."*
+> Subject: *Cosmic Data — Discover Pydantic Models & Validation* (`_subjects/M2/en.python_mod09.v3.0.subject.pdf`, v3.0). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, "exception handling should protect the data streams from corruption". **Pydantic 2.x, installed with pip, inside a virtual environment** — mandatory for every exercise. Authorized per exercise: **None** beyond Pydantic; the preamble adds all built-ins, all standard classes with their methods, and the standard library (`json`, `csv`, `datetime`, … — so `enum` and `typing` too). The v1 API is explicitly ruled out: *"Avoid deprecated decorators like @validator."*
 
 > Every behaviour quoted in this guide was checked on **Pydantic 2.14.4 / Python 3.10** (the project venv), and on **Python 3.15** for the version-sensitive points.
 

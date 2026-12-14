@@ -1,6 +1,6 @@
 # Python Module 05 — Concepts Guide (Abstraction & Polymorphism)
 
-> Subject: *Code Nexus — Polymorphic Data Streams in the Digital Matrix* (`_subjects/M2/en.python_mod5.subject.pdf`) Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, exception handling that "protects the streams from corruption". Authorized imports: **`abc` and `typing` only** — plus all builtins and all standard types/collections.
+> Subject: *Code Nexus — Polymorphic Data Streams in the Digital Matrix* (`_subjects/M2/en.python_mod05.v3.1.subject.pdf`) Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, exception handling that "protects the streams from corruption". Authorized imports: **`abc` and `typing` only** — plus all builtins and all standard types/collections.
 
 ---
 

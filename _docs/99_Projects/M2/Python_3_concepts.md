@@ -1,6 +1,6 @@
 # Python Module 03 — Concepts Guide (Collections)
 
-> Subject: *Data Quest — Mastering Python Collections* (`_subjects/M2/en.python_mod03.subject.pdf`) Python ≥ 3.10, flake8 + mypy clean, graceful exception handling, **no file I/O**.
+> Subject: *Data Quest — Mastering Python Collections* (`_subjects/M2/en.python_mod03.v3.0.subject.pdf`) Python ≥ 3.10, flake8 + mypy clean, graceful exception handling, **no file I/O**.
 
 ---
 

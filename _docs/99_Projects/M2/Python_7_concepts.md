@@ -1,6 +1,6 @@
 # Python Module 07 — Concepts Guide (Design Patterns: Abstract Factory, Capabilities & Strategy)
 
-> Subject: *DataDeck — Abstract Card Architecture* (`_subjects/M2/en.python_mod07.subject.pdf`, v3.0). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, exceptions handled "gracefully to avoid crashes". Authorized imports: **`abc` and `typing` only** — plus all builtins (except `eval()` / `exec()`) and all standard types/collections. **External libraries forbidden.** An `__init__.py` is **MANDATORY** in every exercise folder, and every test script lives at the **repository root**.
+> Subject: *DataDeck — Abstract Card Architecture* (`_subjects/M2/en.python_mod07.v3.0.subject.pdf`, v3.0). Python ≥ 3.10, flake8 + mypy clean, **comprehensive** type annotations, exceptions handled "gracefully to avoid crashes". Authorized imports: **`abc` and `typing` only** — plus all builtins (except `eval()` / `exec()`) and all standard types/collections. **External libraries forbidden.** An `__init__.py` is **MANDATORY** in every exercise folder, and every test script lives at the **repository root**.
 
 ---
 
