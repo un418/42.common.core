@@ -10,13 +10,13 @@ Every previous module treated functions as *places where code lives*. This one t
 
 The five exercises are one idea stepped up five times.
 
-| Ex  | Concept                        | Question it answers                                                     | The mechanism |
-| --- | ------------------------------ | ------------------------------------------------------------------------ | ------------- |
-| ex0 | **Lambda**                     | How do I write a function where an expression is expected?               | anonymous function objects |
-| ex1 | **Higher-order functions**     | How do I take a function in and hand a new one back?                     | functions as parameters and return values |
-| ex2 | **Closures & lexical scoping** | How does a returned function *remember* where it was born?               | free variables captured in cells |
-| ex3 | **`functools` / `operator`**   | Which of these patterns are already in the standard library?             | `reduce`, `partial`, `lru_cache`, `singledispatch` |
-| ex4 | **Decorators**                 | How do I change a function's behaviour without editing it?               | a higher-order function + `@` syntax |
+| Ex  | Concept                        | Question it answers                                          | The mechanism                                      |
+| --- | ------------------------------ | ------------------------------------------------------------ | -------------------------------------------------- |
+| ex0 | **Lambda**                     | How do I write a function where an expression is expected?   | anonymous function objects                         |
+| ex1 | **Higher-order functions**     | How do I take a function in and hand a new one back?         | functions as parameters and return values          |
+| ex2 | **Closures & lexical scoping** | How does a returned function *remember* where it was born?   | free variables captured in cells                   |
+| ex3 | **`functools` / `operator`**   | Which of these patterns are already in the standard library? | `reduce`, `partial`, `lru_cache`, `singledispatch` |
+| ex4 | **Decorators**                 | How do I change a function's behaviour without editing it?   | a higher-order function + `@` syntax               |
 
 ### The dependency chain — why the order is not negotiable
 
@@ -597,26 +597,26 @@ This is the module the shelf covers best. **Fluent Python chapters 7 and 9 are, 
 
 #### Fluent Python — Ramalho, 2nd ed. 2022 *(PDF page = book page **+ 30**)*
 
-| Chapter / section | Book pp. | For |
-| ----------------- | -------- | --- |
-| **Ch 7 — Functions as First-Class Objects** | **231–250** | **ex0 and ex1, entirely.** Twenty pages, and the best money in the module. |
-| ↳ Treating a Function Like an Object | 232 | the literal answer to "what makes functions first-class?" |
-| ↳ **Higher-Order Functions** | **234** | ex1's definition, with the sorting-key example |
-| ↳ Modern Replacements for map, filter, and reduce | 235 | the counter-argument: comprehensions. Know it, then follow the subject. |
-| ↳ **Anonymous Functions** | **236** | lambda's limits and Ramalho's "lambda refactoring recipe" |
-| ↳ The Nine Flavors of Callable Objects | 237 | why `callable()` is broader than "is it a function" |
-| ↳ **The `operator` Module** | **243** | ex3: `itemgetter`, `attrgetter`, and the arithmetic functions |
-| ↳ **Freezing Arguments with `functools.partial`** | **247** | ex3, exactly |
-| **Ch 9 — Decorators and Closures** | **303–336** | **ex2, ex3 and ex4 in one chapter.** The densest payoff of the module. |
-| ↳ Decorators 101 / **When Python Executes Decorators** | 304, **306** | the `f = d(f)` identity, and import-time execution |
-| ↳ **Variable Scope Rules → Closures → The `nonlocal` Declaration** | **308–316** | ex2, start to finish, including `UnboundLocalError` and the cells |
-| ↳ Implementing a Simple Decorator / How It Works | 317, 318 | the `clock` decorator — essentially ex4's `spell_timer` |
-| ↳ **Memoization with `functools.cache` / Using `lru_cache`** | **320, 323** | ex3, with the fibonacci example the subject reuses |
-| ↳ **Single Dispatch Generic Functions** | **324** | ex3's `singledispatch`, with the MRO caveats |
-| ↳ **Parameterized Decorators → The Parameterized Clock Decorator** | **329, 332** | ex4's three-level factory, written out |
-| ↳ A Class-Based Clock Decorator | 335 | the alternative shape, for the "could you do it another way?" question |
-| **Ch 10 — Design Patterns with First-Class Functions** | 341–358 | P07 revision from the other side: patterns dissolved by first-class functions |
-| Ch 8 — Type Hints in Functions → **Callable** | **291** | annotating higher-order functions properly |
+| Chapter / section                                                  | Book pp.     | For                                                                           |
+| ------------------------------------------------------------------ | ------------ | ----------------------------------------------------------------------------- |
+| **Ch 7 — Functions as First-Class Objects**                        | **231–250**  | **ex0 and ex1, entirely.** Twenty pages, and the best money in the module.    |
+| ↳ Treating a Function Like an Object                               | 232          | the literal answer to "what makes functions first-class?"                     |
+| ↳ **Higher-Order Functions**                                       | **234**      | ex1's definition, with the sorting-key example                                |
+| ↳ Modern Replacements for map, filter, and reduce                  | 235          | the counter-argument: comprehensions. Know it, then follow the subject.       |
+| ↳ **Anonymous Functions**                                          | **236**      | lambda's limits and Ramalho's "lambda refactoring recipe"                     |
+| ↳ The Nine Flavors of Callable Objects                             | 237          | why `callable()` is broader than "is it a function"                           |
+| ↳ **The `operator` Module**                                        | **243**      | ex3: `itemgetter`, `attrgetter`, and the arithmetic functions                 |
+| ↳ **Freezing Arguments with `functools.partial`**                  | **247**      | ex3, exactly                                                                  |
+| **Ch 9 — Decorators and Closures**                                 | **303–336**  | **ex2, ex3 and ex4 in one chapter.** The densest payoff of the module.        |
+| ↳ Decorators 101 / **When Python Executes Decorators**             | 304, **306** | the `f = d(f)` identity, and import-time execution                            |
+| ↳ **Variable Scope Rules → Closures → The `nonlocal` Declaration** | **308–316**  | ex2, start to finish, including `UnboundLocalError` and the cells             |
+| ↳ Implementing a Simple Decorator / How It Works                   | 317, 318     | the `clock` decorator — essentially ex4's `spell_timer`                       |
+| ↳ **Memoization with `functools.cache` / Using `lru_cache`**       | **320, 323** | ex3, with the fibonacci example the subject reuses                            |
+| ↳ **Single Dispatch Generic Functions**                            | **324**      | ex3's `singledispatch`, with the MRO caveats                                  |
+| ↳ **Parameterized Decorators → The Parameterized Clock Decorator** | **329, 332** | ex4's three-level factory, written out                                        |
+| ↳ A Class-Based Clock Decorator                                    | 335          | the alternative shape, for the "could you do it another way?" question        |
+| **Ch 10 — Design Patterns with First-Class Functions**             | 341–358      | P07 revision from the other side: patterns dissolved by first-class functions |
+| Ch 8 — Type Hints in Functions → **Callable**                      | **291**      | annotating higher-order functions properly                                    |
 
 #### Effective Python — Slatkin, 3rd ed. 2024 *(PDF page = book page **+ 27**)*
 
