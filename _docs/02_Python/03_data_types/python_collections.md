@@ -190,6 +190,42 @@ merged = d | {"c": 3}         # new dict, d itself untouched (update() has no no
 
 > To write.
 
+## Slicing and reversing sequences
+
+Works on any sequence: `str`, `list`, `tuple`. The general form is `seq[start:stop:step]`, and `stop` is excluded.
+
+```python
+s = "abcdef"
+s[::-1]        # 'fedcba'          : reversed
+s[-1:0:-1]     # 'fedcb'           : index 0 is excluded
+s[::2]         # 'ace'             : every other item
+[1, 2, 3][::-1]    # [3, 2, 1]
+```
+
+- `seq[::-1]` returns the same type as `seq`.
+- Slicing a list builds a new list, the original is untouched.
+- The copy is shallow: nested lists are still shared.
+
+### `reversed()`: walk backwards without copying
+
+`reversed(seq)` returns an iterator, it does not build a new sequence.
+
+| Good use case | Example |
+| --- | --- |
+| loop from the end | `for x in reversed(history):` |
+| stop at the last match | `for line in reversed(lines):` then `return` on the first hit |
+| indices backwards | `for i in reversed(range(len(s))):` |
+
+```python
+list(reversed("abc"))       # ['c', 'b', 'a']  : a list, not a str
+"".join(reversed("abc"))    # 'cba'
+```
+
+- The iterator can be consumed only once.
+- It needs an ordered sequence: `reversed({1, 2})` raises `TypeError`.
+- Want to keep the result? `seq[::-1]` is usually the simplest.
+- Not to be confused with `list.reverse()`, which reverses the list in place and returns `None`.
+
 ## Building these collections
 
 Which brackets build which type, eager vs lazy, `all()`/`any()`, the empty-iterable traps: [python_comprehensions.md](python_comprehensions.md).
